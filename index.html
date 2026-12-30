@@ -3,830 +3,2221 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GraminArtha - Financial Literacy Awareness App for Rural Households</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans Kannada -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
+  <title>GraminArtha — Financial Literacy Awareness App for Rural Households</title>
   <style>
-    body {
-      font-family: 'Inter', 'Noto Sans Kannada', sans-serif;
-      background-color: #f4f7f2;
-      color: #1c2b1e;
+    /* ==================== DESIGN TOKENS ==================== */
+    :root {
+      --primary: #14532d;
+      --primary-light: #166534;
+      --primary-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --bg: #f8faf8;
+      --card: #ffffff;
+      --text: #1c2820;
+      --text-muted: #526356;
+      --border: #dde5de;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --info: #1d4ed8;
+      --info-soft: #dbeafe;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(20, 83, 45, 0.08);
+      --shadow-lg: 0 8px 28px rgba(20, 83, 45, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
-    /* Smooth tab transitions */
-    .tab-panel {
-      display: none;
-      animation: fadeIn 0.25s ease-in-out;
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Kannada", "Nirmala UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+      min-height: 100vh;
     }
-    .tab-panel.active {
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 32px;
+      }
+    }
+
+    /* ==================== LAYOUT & HEADER ==================== */
+    .app-header {
+      background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: #bbf7d0;
+      display: none;
+    }
+
+    @media (min-width: 520px) {
+      .brand-sub {
+        display: block;
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-header {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-lang {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #fff;
+    }
+
+    .btn-lang:hover {
+      background: #b45309;
+    }
+
+    /* Desktop Nav Bar */
+    .desktop-nav {
+      display: none;
+      background: rgba(0, 0, 0, 0.15);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav {
+        display: block;
+      }
+    }
+
+    .desktop-nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 6px 16px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .d-nav-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #dcfce7;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .d-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .d-nav-btn.active {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 100;
+      padding: 6px 4px;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-nav {
+        display: none;
+      }
+    }
+
+    .m-nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 2px;
+      border-radius: 10px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .m-nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* ==================== CONTAINER & TABS ==================== */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-section.active {
       display: block;
     }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* ==================== CARDS & TYPOGRAPHY ==================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .badge-offline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #dcfce7;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .dot-online {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 0.92rem;
+      color: #dcfce7;
+      max-width: 720px;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Stat Cards */
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .stat-val.green { color: var(--primary); }
+    .stat-val.red { color: var(--danger); }
+    .stat-val.amber { color: var(--amber); }
+
+    /* Quick Action Cards */
+    .quick-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .quick-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quick-icon.green { background: var(--primary-soft); color: var(--primary); }
+    .quick-icon.amber { background: var(--amber-light); color: var(--amber); }
+    .quick-icon.blue { background: var(--info-soft); color: var(--info); }
+    .quick-icon.red { background: var(--danger-soft); color: var(--danger); }
+
+    .quick-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .quick-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #fca5a5; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    .btn-listen {
+      background: var(--amber-light);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .btn-listen:hover { background: #fde68a; }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.12);
+    }
+
+    .type-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .type-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .type-btn.active-inc {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .type-btn.active-exp {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Filter Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Visual Bar Charts */
+    .bar-wrap {
+      margin-bottom: 12px;
+    }
+
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 16px;
+      background: #e5ebe6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Transaction List */
+    .tx-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .tx-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .tx-amt {
+      font-weight: 800;
+      font-size: 0.98rem;
+      white-space: nowrap;
+    }
+
+    .tx-amt.income { color: var(--primary); }
+    .tx-amt.expense { color: var(--danger); }
+
+    /* Sub-tabs (Loan / RD) */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #e5ebe6;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sub-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .sub-tab-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    /* Highlight Result Box */
+    .savings-banner {
+      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+      border: 2px solid #16a34a;
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .savings-banner .amt {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    /* Emergency Banner */
+    .emergency-banner {
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .helpline-num {
+      background: #fff;
+      color: #991b1b;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* Scheme Cards */
+    .scheme-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .scheme-detail {
+      font-size: 0.87rem;
+      margin-top: 6px;
+      color: var(--text);
+    }
+
+    .scheme-detail strong {
+      color: var(--primary);
+    }
+
+    /* Quiz */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-top: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .quiz-option.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .quiz-option.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    .quiz-explain {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--amber-light);
+      color: #78350f;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* Certificate Badge */
+    .cert-box {
+      border: 3px double var(--amber);
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .team-row {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 8px;
+      background: var(--bg);
+    }
+
+    .tip-box {
+      background: var(--amber-light);
+      border: 1px solid #fcd34d;
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 92px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1c2820;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 300;
+      display: none;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 768px) {
+      .toast { bottom: 24px; }
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-24 sm:pb-8">
+<body>
 
-  <!-- ==================== TOP HEADER ==================== -->
-  <header class="bg-emerald-800 text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <!-- App Title & Logo -->
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold text-xl shadow">
-          ₹
-        </div>
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" onclick="switchTab('home')">
+        <div class="brand-icon">₹</div>
         <div>
-          <h1 class="text-lg sm:text-xl font-bold leading-tight tracking-tight" data-i18n="appTitle">GraminArtha</h1>
-          <p class="text-xs text-emerald-200 leading-tight" data-i18n="appSubtitle">Financial Literacy Awareness App for Rural Households</p>
+          <div class="brand-title" data-i18n="brandName">GraminArtha</div>
+          <div class="brand-sub" data-i18n="brandSub">Financial Literacy Awareness App</div>
         </div>
       </div>
-
-      <!-- Right Controls: Language Toggle & About Team -->
-      <div class="flex items-center gap-2">
-        <button
-          id="langToggleBtn"
-          onclick="toggleLanguage()"
-          class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs sm:text-sm shadow transition active:scale-95 flex items-center gap-1.5"
-          aria-label="Toggle Language"
-        >
-          <span>🌐</span>
+      <div class="header-actions">
+        <button class="btn-header btn-lang" onclick="toggleLanguage()" aria-label="Toggle Language">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span id="langToggleLabel">ಕನ್ನಡ</span>
         </button>
-
-        <button
-          onclick="openTeamModal()"
-          class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm border border-emerald-500 transition active:scale-95"
-          data-i18n="aboutTeamBtn"
-        >
-          Team
+        <button class="btn-header" onclick="openTeamModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span data-i18n="teamBtn">Team</span>
         </button>
       </div>
     </div>
 
-    <!-- Desktop / Tablet Top Navigation -->
-    <nav class="hidden sm:block bg-emerald-900/60 border-t border-emerald-700">
-      <div class="max-w-4xl mx-auto px-4 flex gap-2 py-2">
-        <button onclick="switchTab('tracker')" data-tab="tracker" class="nav-btn flex-1 py-2.5 px-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition bg-white text-emerald-900 shadow">
-          <span>📒</span> <span data-i18n="navTracker">Tracker</span>
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+      <div class="desktop-nav-inner">
+        <button class="d-nav-btn active" data-tab="home" onclick="switchTab('home')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span data-i18n="navHome">Home</span>
         </button>
-        <button onclick="switchTab('loan')" data-tab="loan" class="nav-btn flex-1 py-2.5 px-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition text-emerald-100 hover:bg-emerald-800">
-          <span>🧮</span> <span data-i18n="navLoan">Loan Calc</span>
+        <button class="d-nav-btn" data-tab="tracker" onclick="switchTab('tracker')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          <span data-i18n="navTracker">Tracker</span>
         </button>
-        <button onclick="switchTab('schemes')" data-tab="schemes" class="nav-btn flex-1 py-2.5 px-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition text-emerald-100 hover:bg-emerald-800">
-          <span>🏛️</span> <span data-i18n="navSchemes">Schemes</span>
+        <button class="d-nav-btn" data-tab="calc" onclick="switchTab('calc')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+          <span data-i18n="navCalc">Calculators</span>
         </button>
-        <button onclick="switchTab('safety')" data-tab="safety" class="nav-btn flex-1 py-2.5 px-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition text-emerald-100 hover:bg-emerald-800">
-          <span>🛡️</span> <span data-i18n="navSafety">Safety</span>
+        <button class="d-nav-btn" data-tab="schemes" onclick="switchTab('schemes')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>
+          <span data-i18n="navSchemes">Schemes</span>
+        </button>
+        <button class="d-nav-btn" data-tab="safety" onclick="switchTab('safety')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i18n="navSafety">Safety & Quiz</span>
         </button>
       </div>
     </nav>
   </header>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed top-20 right-4 z-50 hidden bg-emerald-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium border border-emerald-600"></div>
-
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 space-y-6">
+  <main class="container">
 
-    <!-- =========================================================
-         MODULE 1: INCOME & EXPENSE TRACKER (Manoj S)
-    ========================================================== -->
-    <section id="tab-tracker" class="tab-panel active space-y-5">
-      <!-- Balance Summary Card -->
-      <div class="bg-gradient-to-br from-emerald-800 to-emerald-700 text-white rounded-2xl p-5 shadow-lg">
-        <p class="text-emerald-200 text-sm font-medium" data-i18n="totalBalance">Current Balance</p>
-        <h2 id="balanceDisplay" class="text-3xl sm:text-4xl font-extrabold mt-1">₹ 0</h2>
-        <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-emerald-600/60">
-          <div class="bg-emerald-900/40 rounded-xl p-3">
-            <p class="text-xs text-emerald-200" data-i18n="totalIncome">Total Income (+)</p>
-            <p id="incomeDisplay" class="text-lg font-bold text-amber-300 mt-0.5">₹ 0</p>
-          </div>
-          <div class="bg-emerald-900/40 rounded-xl p-3">
-            <p class="text-xs text-emerald-200" data-i18n="totalExpense">Total Expense (-)</p>
-            <p id="expenseDisplay" class="text-lg font-bold text-rose-300 mt-0.5">₹ 0</p>
-          </div>
+    <!-- ========== TAB 0: HOME DASHBOARD ========== -->
+    <section id="tab-home" class="tab-section active">
+      <div class="hero">
+        <div class="badge-offline">
+          <span class="dot-online"></span>
+          <span data-i18n="offlineBadge">Offline Ready • Data saved locally on device</span>
+        </div>
+        <h1 data-i18n="heroTitle">Financial Literacy Awareness App for Rural Households</h1>
+        <p data-i18n="heroDesc">Track daily income and expenses, compare bank vs. moneylender loan interest, discover government schemes, and protect your family from UPI & OTP scams—in English and Kannada.</p>
+      </div>
+
+      <!-- Quick Stats Summary -->
+      <div class="grid-4" style="margin-bottom: 16px;">
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statBalance">Current Balance</div>
+          <div class="stat-val green" id="dashBalance">₹0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statIncome">Total Income</div>
+          <div class="stat-val green" id="dashIncome">₹0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statExpense">Total Expenses</div>
+          <div class="stat-val red" id="dashExpense">₹0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statSavingsRate">Savings Rate</div>
+          <div class="stat-val amber" id="dashSavingsRate">0%</div>
         </div>
       </div>
 
-      <!-- Add Transaction Card -->
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 space-y-4">
-        <h3 class="text-lg font-bold text-emerald-950" data-i18n="addEntryTitle">Add Income or Expense</h3>
-
-        <!-- Income / Expense Toggle -->
-        <div class="grid grid-cols-2 gap-2 bg-stone-100 p-1.5 rounded-xl">
-          <button id="typeIncomeBtn" onclick="setTxType('income')" class="py-2.5 rounded-lg font-bold text-sm bg-emerald-700 text-white shadow transition" data-i18n="incomeBtn">
-            + Income
-          </button>
-          <button id="typeExpenseBtn" onclick="setTxType('expense')" class="py-2.5 rounded-lg font-bold text-sm text-stone-700 hover:bg-stone-200 transition" data-i18n="expenseBtn">
-            - Expense
-          </button>
-        </div>
-
-        <!-- Quick Category Buttons -->
+      <!-- Daily Financial Tip -->
+      <div class="tip-box" style="margin-bottom: 16px;">
         <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-2" data-i18n="selectCategory">Select Category</label>
-          <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            <!-- Populated by JS -->
+          <div style="font-size:0.75rem; font-weight:800; color:#92400e; text-transform:uppercase; margin-bottom:4px;" data-i18n="dailyTipTitle">Daily Financial Tip</div>
+          <div id="dailyTipText" style="font-size:0.94rem; font-weight:600; color:#451a03;"></div>
+        </div>
+        <button class="btn-listen" onclick="speakDailyTip()">
+          <span>🔊</span> <span data-i18n="listen">Listen</span>
+        </button>
+      </div>
+
+      <!-- Quick Action Module Cards -->
+      <h2 class="section-title" style="margin-bottom: 12px;" data-i18n="modulesHeading">Explore Modules</h2>
+      <div class="grid-2">
+        <div class="quick-card" onclick="switchTab('tracker')">
+          <div class="quick-icon green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div>
+            <div class="quick-title" data-i18n="mod1Title">Income & Expense Tracker</div>
+            <div class="quick-desc" data-i18n="mod1Desc">Log daily earnings, expenses, view charts & export CSV.</div>
           </div>
         </div>
+        <div class="quick-card" onclick="switchTab('calc')">
+          <div class="quick-icon amber">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="16" y2="11"/></svg>
+          </div>
+          <div>
+            <div class="quick-title" data-i18n="mod2Title">Loan & Savings Calculator</div>
+            <div class="quick-desc" data-i18n="mod2Desc">Compare bank vs. moneylender rates & plan RD savings.</div>
+          </div>
+        </div>
+        <div class="quick-card" onclick="switchTab('schemes')">
+          <div class="quick-icon blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11"/></svg>
+          </div>
+          <div>
+            <div class="quick-title" data-i18n="mod3Title">Government Schemes Hub</div>
+            <div class="quick-desc" data-i18n="mod3Desc">PM-KISAN, Jan Dhan, PMFBY, KCC & Sukanya Samriddhi.</div>
+          </div>
+        </div>
+        <div class="quick-card" onclick="switchTab('safety')">
+          <div class="quick-icon red">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="quick-title" data-i18n="mod4Title">UPI Scam Safety & Quiz</div>
+            <div class="quick-desc" data-i18n="mod4Desc">Red-flag rules, 1930 helpline & 5-question quiz.</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <!-- Amount Input -->
-        <div>
-          <label for="txAmount" class="block text-xs font-semibold text-stone-600 mb-1" data-i18n="amountLabel">Amount (₹)</label>
-          <input
-            type="number"
-            id="txAmount"
-            min="1"
-            placeholder="e.g. 500"
-            class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-lg font-bold outline-none"
-          />
+    <!-- ========== TAB 1: INCOME & EXPENSE TRACKER ========== -->
+    <section id="tab-tracker" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title" data-i18n="trackerTitle">Income & Expense Tracker</h2>
+            <p class="section-sub" data-i18n="trackerSub">Saved offline automatically on your phone or browser.</p>
+          </div>
+          <button class="btn-listen" onclick="speakTrackerSummary()">
+            <span>🔊</span> <span data-i18n="listen">Listen</span>
+          </button>
         </div>
 
-        <button
-          onclick="addTransaction()"
-          class="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-base shadow transition active:scale-[0.99]"
-          data-i18n="saveEntryBtn"
-        >
-          Save Entry
-        </button>
+        <div class="type-toggle">
+          <button type="button" id="btnTypeIncome" class="type-btn active-inc" onclick="setTxType('income')" data-i18n="typeIncome">+ Income</button>
+          <button type="button" id="btnTypeExpense" class="type-btn" onclick="setTxType('expense')" data-i18n="typeExpense">− Expense</button>
+        </div>
+
+        <form id="txForm" onsubmit="addTransaction(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="txAmount" data-i18n="labelAmount">Amount (₹)</label>
+              <input type="number" id="txAmount" class="form-control" min="1" step="any" required placeholder="500" />
+            </div>
+            <div class="form-group">
+              <label for="txCategory" data-i18n="labelCategory">Category</label>
+              <select id="txCategory" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="txDate" data-i18n="labelDate">Date</label>
+              <input type="date" id="txDate" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="txNote" data-i18n="labelNote">Note (Optional)</label>
+              <input type="text" id="txNote" class="form-control" placeholder="" />
+            </div>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="submit" class="btn btn-primary" data-i18n="btnAddEntry">Save Entry</button>
+            <button type="button" class="btn btn-outline" onclick="exportCSV()" data-i18n="btnExportCsv">Export CSV Report</button>
+            <button type="button" class="btn btn-danger" onclick="clearAllTransactions()" data-i18n="btnClearAll">Clear All</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Visual Breakdown Card -->
+      <div class="card">
+        <h3 style="font-size:1.05rem; font-weight:800; color:var(--primary); margin-bottom:12px;" data-i18n="breakdownTitle">Income vs. Expense Breakdown</h3>
+        <div class="bar-wrap">
+          <div class="bar-label-row">
+            <span data-i18n="statIncome">Total Income</span>
+            <span id="chartIncVal" style="color:var(--primary);">₹0</span>
+          </div>
+          <div class="bar-track">
+            <div id="chartIncBar" class="bar-fill" style="width:0%; background:#16a34a;"></div>
+          </div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-label-row">
+            <span data-i18n="statExpense">Total Expenses</span>
+            <span id="chartExpVal" style="color:var(--danger);">₹0</span>
+          </div>
+          <div class="bar-track">
+            <div id="chartExpBar" class="bar-fill" style="width:0%; background:#dc2626;"></div>
+          </div>
+        </div>
+        <div id="topCategoriesWrap" style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;"></div>
       </div>
 
       <!-- Transaction History -->
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-lg font-bold text-emerald-950" data-i18n="historyTitle">Recent Transactions</h3>
-          <button onclick="clearAllTransactions()" class="text-xs font-semibold text-rose-600 hover:underline" data-i18n="clearAllBtn">Clear All</button>
+      <div class="card">
+        <div class="card-header">
+          <h3 style="font-size:1.05rem; font-weight:800; color:var(--primary);" data-i18n="historyTitle">Transaction History</h3>
+          <button class="btn btn-sm btn-outline" id="btnClearSample" onclick="clearAllTransactions()" style="display:none;" data-i18n="btnClearSample">Clear Sample Data</button>
         </div>
-        <div id="txList" class="space-y-2.5">
-          <!-- Populated by JS -->
+        <div class="chips">
+          <button class="chip active" data-txfilter="all" onclick="setTxFilter('all')" data-i18n="filterAll">All</button>
+          <button class="chip" data-txfilter="income" onclick="setTxFilter('income')" data-i18n="filterIncome">Income</button>
+          <button class="chip" data-txfilter="expense" onclick="setTxFilter('expense')" data-i18n="filterExpense">Expense</button>
+        </div>
+        <div id="txList"></div>
+      </div>
+    </section>
+
+    <!-- ========== TAB 2: LOAN & SAVINGS CALCULATOR ========== -->
+    <section id="tab-calc" class="tab-section">
+      <div class="card">
+        <div class="sub-tabs">
+          <button class="sub-tab-btn active" id="subTabLoan" onclick="switchCalcTab('loan')" data-i18n="tabLoanComp">Bank vs. Moneylender</button>
+          <button class="sub-tab-btn" id="subTabRd" onclick="switchCalcTab('rd')" data-i18n="tabRdCalc">RD Savings Estimator</button>
+        </div>
+
+        <!-- Calculator A: Bank vs Moneylender -->
+        <div id="calcLoanPanel">
+          <div class="card-header">
+            <div>
+              <h2 class="section-title" data-i18n="loanTitle">Loan Interest Comparison</h2>
+              <p class="section-sub" data-i18n="loanSub">See how much money you save by choosing a Bank Loan over a local moneylender.</p>
+            </div>
+            <button class="btn-listen" onclick="speakLoanComparison()">
+              <span>🔊</span> <span data-i18n="listen">Listen</span>
+            </button>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="loanPrincipal" data-i18n="labelPrincipal">Loan Amount (₹)</label>
+              <input type="number" id="loanPrincipal" class="form-control" value="50000" min="1000" oninput="calculateLoan()" />
+            </div>
+            <div class="form-group">
+              <label for="loanTenure" data-i18n="labelTenure">Tenure</label>
+              <div style="display:flex; gap:8px;">
+                <input type="number" id="loanTenure" class="form-control" value="12" min="1" oninput="calculateLoan()" />
+                <select id="loanUnit" class="form-control" style="width:130px;" onchange="calculateLoan()">
+                  <option value="months" data-i18n="optMonths">Months</option>
+                  <option value="years" data-i18n="optYears">Years</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="bankRate" data-i18n="labelBankRate">Bank Interest Rate (% per year)</label>
+              <input type="number" id="bankRate" class="form-control" value="7" step="0.1" min="0" oninput="calculateLoan()" />
+            </div>
+            <div class="form-group">
+              <label for="lenderRate" data-i18n="labelLenderRate">Moneylender Rate (% per month)</label>
+              <input type="number" id="lenderRate" class="form-control" value="3" step="0.1" min="0" oninput="calculateLoan()" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 16px;">
+            <div class="stat-card" style="border-color:#86efac; background:#f0fdf4;">
+              <div class="stat-label" style="color:var(--primary);" data-i18n="cardBankTitle">Bank Loan (Formal)</div>
+              <div style="font-size:0.86rem; margin-top:6px;">
+                <div><span data-i18n="lblInterest">Interest:</span> <strong id="bankIntOut">₹0</strong></div>
+                <div><span data-i18n="lblTotalRepay">Total Repayment:</span> <strong id="bankTotalOut">₹0</strong></div>
+                <div><span data-i18n="lblMonthlyEq">Monthly Equivalent:</span> <strong id="bankMonthOut">₹0</strong></div>
+              </div>
+            </div>
+            <div class="stat-card" style="border-color:#fca5a5; background:#fef2f2;">
+              <div class="stat-label" style="color:var(--danger);" data-i18n="cardLenderTitle">Moneylender (Informal)</div>
+              <div style="font-size:0.86rem; margin-top:6px;">
+                <div><span data-i18n="lblInterest">Interest:</span> <strong id="lenderIntOut">₹0</strong></div>
+                <div><span data-i18n="lblTotalRepay">Total Repayment:</span> <strong id="lenderTotalOut">₹0</strong></div>
+                <div><span data-i18n="lblMonthlyEq">Monthly Equivalent:</span> <strong id="lenderMonthOut">₹0</strong></div>
+                <div style="font-size:0.76rem; color:var(--danger); margin-top:4px;" id="lenderAnnualNote"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Visual Bars -->
+          <div style="margin-top: 16px;">
+            <div class="bar-wrap">
+              <div class="bar-label-row">
+                <span data-i18n="cardBankTitle">Bank Loan (Formal)</span>
+                <span id="bankBarLbl">₹0</span>
+              </div>
+              <div class="bar-track">
+                <div id="bankBar" class="bar-fill" style="width:0%; background:#16a34a;"></div>
+              </div>
+            </div>
+            <div class="bar-wrap">
+              <div class="bar-label-row">
+                <span data-i18n="cardLenderTitle">Moneylender (Informal)</span>
+                <span id="lenderBarLbl">₹0</span>
+              </div>
+              <div class="bar-track">
+                <div id="lenderBar" class="bar-fill" style="width:0%; background:#dc2626;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="savings-banner">
+            <div style="font-size:0.88rem; font-weight:800; color:#166534; text-transform:uppercase;" data-i18n="exactSavedLbl">Exact Money Saved with Bank Loan</div>
+            <div class="amt" id="loanSavedOut">₹0</div>
+          </div>
+        </div>
+
+        <!-- Calculator B: RD Savings Estimator -->
+        <div id="calcRdPanel" style="display:none;">
+          <div class="card-header">
+            <div>
+              <h2 class="section-title" data-i18n="rdTitle">Recurring Deposit (RD) Estimator</h2>
+              <p class="section-sub" data-i18n="rdSub">Plan your monthly savings goal with estimated bank compound interest.</p>
+            </div>
+            <button class="btn-listen" onclick="speakRdSummary()">
+              <span>🔊</span> <span data-i18n="listen">Listen</span>
+            </button>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="rdMonthly" data-i18n="labelRdMonthly">Monthly Saving (₹)</label>
+              <input type="number" id="rdMonthly" class="form-control" value="1000" min="100" oninput="calculateRD()" />
+            </div>
+            <div class="form-group">
+              <label for="rdYears" data-i18n="labelRdYears">Duration (Years)</label>
+              <input type="number" id="rdYears" class="form-control" value="3" min="1" max="20" oninput="calculateRD()" />
+            </div>
+            <div class="form-group">
+              <label for="rdRate" data-i18n="labelRdRate">Expected Bank Interest (% p.a.)</label>
+              <input type="number" id="rdRate" class="form-control" value="6.5" step="0.1" min="0" oninput="calculateRD()" />
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
+            <div class="stat-card">
+              <div class="stat-label" data-i18n="rdDeposited">Total Deposited</div>
+              <div class="stat-val" id="rdDepOut">₹0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" data-i18n="rdInterest">Interest Earned</div>
+              <div class="stat-val amber" id="rdIntOut">₹0</div>
+            </div>
+            <div class="stat-card" style="background:#f0fdf4; border-color:#86efac;">
+              <div class="stat-label" style="color:var(--primary);" data-i18n="rdMaturity">Maturity Value</div>
+              <div class="stat-val green" id="rdMatOut">₹0</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         MODULE 2: LOAN & INTEREST CALCULATOR (Vinay J Wadekar)
-    ========================================================== -->
-    <section id="tab-loan" class="tab-panel space-y-5">
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 space-y-4">
+    <!-- ========== TAB 3: GOVERNMENT SCHEMES HUB ========== -->
+    <section id="tab-schemes" class="tab-section">
+      <div class="card">
+        <h2 class="section-title" data-i18n="schemesTitle">Government Schemes Hub</h2>
+        <p class="section-sub" style="margin-bottom: 12px;" data-i18n="schemesSub">Verified central welfare, banking, insurance & family savings schemes for rural households.</p>
+
+        <input type="text" id="schemeSearch" class="form-control" style="margin-bottom:12px;" oninput="renderSchemes()" placeholder="Search schemes..." />
+
+        <div class="chips">
+          <button class="chip active" data-scfilter="all" onclick="setSchemeFilter('all')" data-i18n="filterAll">All</button>
+          <button class="chip" data-scfilter="farmers" onclick="setSchemeFilter('farmers')" data-i18n="scFarmers">Farmers</button>
+          <button class="chip" data-scfilter="banking" onclick="setSchemeFilter('banking')" data-i18n="scBanking">Banking</button>
+          <button class="chip" data-scfilter="women" onclick="setSchemeFilter('women')" data-i18n="scWomen">Women & Family</button>
+          <button class="chip" data-scfilter="insurance" onclick="setSchemeFilter('insurance')" data-i18n="scInsurance">Insurance</button>
+        </div>
+      </div>
+      <div id="schemesList"></div>
+    </section>
+
+    <!-- ========== TAB 4: UPI SCAM SAFETY & QUIZ ========== -->
+    <section id="tab-safety" class="tab-section">
+      <!-- Emergency Helpline Banner -->
+      <div class="emergency-banner">
         <div>
-          <h2 class="text-xl font-bold text-emerald-950" data-i18n="loanTitle">Bank vs. Moneylender Calculator</h2>
-          <p class="text-sm text-stone-600 mt-1" data-i18n="loanSubtitle">See how much you save by taking a Bank Loan instead of a local moneylender loan.</p>
+          <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:#fecaca;" data-i18n="emergTitle">Emergency Cyber Crime Helpline</div>
+          <div style="font-size:0.94rem; margin-top:2px;" data-i18n="emergDesc">Lost money to UPI/OTP fraud? Call immediately or report at cybercrime.gov.in</div>
         </div>
+        <a href="tel:1930" class="helpline-num">1930</a>
+      </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <!-- Red Flag Rules -->
+      <div class="card">
+        <div class="card-header">
           <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="loanAmountLabel">Loan Amount (₹)</label>
-            <input type="number" id="loanAmount" value="50000" min="1000" oninput="calculateLoan()" class="w-full px-4 py-3 rounded-xl border border-stone-300 font-bold text-base focus:ring-2 focus:ring-emerald-600 outline-none" />
+            <h2 class="section-title" data-i18n="safetyTitle">UPI & OTP Scam Safety Rules</h2>
+            <p class="section-sub" data-i18n="safetySub">Follow these golden rules to protect your family's hard-earned money.</p>
           </div>
+        </div>
+        <div id="safetyRulesList" class="grid-2"></div>
+      </div>
+
+      <!-- Interactive 5-Question Quiz -->
+      <div class="card">
+        <div class="card-header">
           <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="loanMonthsLabel">Duration (Months)</label>
-            <input type="number" id="loanMonths" value="12" min="1" max="120" oninput="calculateLoan()" class="w-full px-4 py-3 rounded-xl border border-stone-300 font-bold text-base focus:ring-2 focus:ring-emerald-600 outline-none" />
+            <h2 class="section-title" data-i18n="quizTitle">Financial Safety Quiz</h2>
+            <p class="section-sub" data-i18n="quizSub">Answer 5 quick questions and earn your Financial Literacy Badge!</p>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-emerald-800 mb-1" data-i18n="bankRateLabel">Bank Interest (% per Year)</label>
-            <input type="number" id="bankRate" value="7" min="1" step="0.5" oninput="calculateLoan()" class="w-full px-4 py-3 rounded-xl border border-emerald-300 bg-emerald-50 font-bold text-base focus:ring-2 focus:ring-emerald-600 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-rose-800 mb-1" data-i18n="lenderRateLabel">Moneylender Rate (% per Month)</label>
-            <input type="number" id="lenderRate" value="5" min="1" step="0.5" oninput="calculateLoan()" class="w-full px-4 py-3 rounded-xl border border-rose-300 bg-rose-50 font-bold text-base focus:ring-2 focus:ring-rose-500 outline-none" />
-          </div>
+          <span style="font-weight:800; font-size:0.9rem; color:var(--primary);" id="quizScoreBadge">0 / 5</span>
         </div>
-      </div>
-
-      <!-- Comparison Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- Bank Card -->
-        <div class="bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-5 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-bold text-emerald-900" data-i18n="bankOption">🏦 Bank Loan</span>
-            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-900 font-bold" data-i18n="recommended">Recommended</span>
-          </div>
-          <div class="mt-4 space-y-2">
-            <div class="flex justify-between text-sm">
-              <span class="text-stone-600" data-i18n="totalInterest">Total Interest:</span>
-              <span id="bankInterestOut" class="font-bold text-emerald-900">₹ 0</span>
-            </div>
-            <div class="flex justify-between text-base border-t border-emerald-200 pt-2">
-              <span class="font-semibold text-stone-800" data-i18n="totalRepay">Total Repayment:</span>
-              <span id="bankTotalOut" class="font-extrabold text-emerald-900">₹ 0</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Moneylender Card -->
-        <div class="bg-rose-50 border-2 border-rose-400 rounded-2xl p-5 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-bold text-rose-900" data-i18n="lenderOption">⚠️ Local Moneylender</span>
-            <span class="text-xs px-2.5 py-1 rounded-full bg-rose-200 text-rose-900 font-bold" data-i18n="highCost">High Cost</span>
-          </div>
-          <div class="mt-4 space-y-2">
-            <div class="flex justify-between text-sm">
-              <span class="text-stone-600" data-i18n="totalInterest">Total Interest:</span>
-              <span id="lenderInterestOut" class="font-bold text-rose-900">₹ 0</span>
-            </div>
-            <div class="flex justify-between text-base border-t border-rose-200 pt-2">
-              <span class="font-semibold text-stone-800" data-i18n="totalRepay">Total Repayment:</span>
-              <span id="lenderTotalOut" class="font-extrabold text-rose-900">₹ 0</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Savings Highlight Banner -->
-      <div class="bg-amber-400 text-emerald-950 rounded-2xl p-5 shadow-md text-center">
-        <p class="text-sm font-bold uppercase tracking-wide" data-i18n="youSaveLabel">Money Saved with Bank Loan</p>
-        <p id="savingsOut" class="text-3xl sm:text-4xl font-extrabold mt-1">₹ 0</p>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         MODULE 3: GOVT. SCHEMES HUB (Darukesha SH)
-    ========================================================== -->
-    <section id="tab-schemes" class="tab-panel space-y-4">
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100">
-        <h2 class="text-xl font-bold text-emerald-950" data-i18n="schemesTitle">Government Schemes for Rural Households</h2>
-        <p class="text-sm text-stone-600 mt-1" data-i18n="schemesSubtitle">Tap "Listen" to hear scheme details read aloud.</p>
-      </div>
-
-      <div id="schemesContainer" class="space-y-4">
-        <!-- Populated by JS -->
-      </div>
-    </section>
-
-    <!-- =========================================================
-         MODULE 4: UPI & SCAM SAFETY (Darukesha SH)
-    ========================================================== -->
-    <section id="tab-safety" class="tab-panel space-y-4">
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl font-bold text-emerald-950" data-i18n="safetyTitle">UPI & Digital Scam Safety</h2>
-          <p class="text-sm text-stone-600 mt-1" data-i18n="safetySubtitle">Protect your hard-earned money from phone & OTP frauds.</p>
-        </div>
-        <button
-          onclick="speakSafetyTips()"
-          class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow transition active:scale-95 shrink-0"
-        >
-          <span>🔊</span> <span data-i18n="listenBtn">Listen</span>
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- DO's -->
-        <div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-5 space-y-3">
-          <h3 class="text-lg font-extrabold text-emerald-900 flex items-center gap-2">
-            <span>✅</span> <span data-i18n="dosTitle">Always Do</span>
-          </h3>
-          <ul id="dosList" class="space-y-2.5 text-sm text-emerald-950">
-            <!-- Populated by JS -->
-          </ul>
-        </div>
-
-        <!-- DON'Ts -->
-        <div class="bg-rose-50 border border-rose-300 rounded-2xl p-5 space-y-3">
-          <h3 class="text-lg font-extrabold text-rose-900 flex items-center gap-2">
-            <span>❌</span> <span data-i18n="dontsTitle">Never Do</span>
-          </h3>
-          <ul id="dontsList" class="space-y-2.5 text-sm text-rose-950">
-            <!-- Populated by JS -->
-          </ul>
-        </div>
-      </div>
-
-      <!-- Helpline Banner -->
-      <div class="bg-amber-100 border border-amber-300 rounded-2xl p-4 text-center">
-        <p class="text-sm font-bold text-amber-950" data-i18n="helplineText">
-          Victim of Cyber Fraud? Call National Helpline 1930 immediately!
-        </p>
+        <div id="quizContainer"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
-  <nav class="sm:hidden fixed bottom-0 inset-x-0 bg-white border-t border-stone-200 shadow-lg z-30">
-    <div class="grid grid-cols-4 gap-1 p-1.5">
-      <button onclick="switchTab('tracker')" data-tab="tracker" class="nav-btn-mobile py-2 rounded-xl flex flex-col items-center justify-center text-xs font-bold text-emerald-800 bg-emerald-50">
-        <span class="text-lg">📒</span>
-        <span data-i18n="navTracker">Tracker</span>
-      </button>
-      <button onclick="switchTab('loan')" data-tab="loan" class="nav-btn-mobile py-2 rounded-xl flex flex-col items-center justify-center text-xs font-semibold text-stone-600">
-        <span class="text-lg">🧮</span>
-        <span data-i18n="navLoan">Loan Calc</span>
-      </button>
-      <button onclick="switchTab('schemes')" data-tab="schemes" class="nav-btn-mobile py-2 rounded-xl flex flex-col items-center justify-center text-xs font-semibold text-stone-600">
-        <span class="text-lg">🏛️</span>
-        <span data-i18n="navSchemes">Schemes</span>
-      </button>
-      <button onclick="switchTab('safety')" data-tab="safety" class="nav-btn-mobile py-2 rounded-xl flex flex-col items-center justify-center text-xs font-semibold text-stone-600">
-        <span class="text-lg">🛡️</span>
-        <span data-i18n="navSafety">Safety</span>
-      </button>
-    </div>
+  <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+  <nav class="mobile-nav">
+    <button class="m-nav-btn active" data-tab="home" onclick="switchTab('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span data-i18n="navHome">Home</span>
+    </button>
+    <button class="m-nav-btn" data-tab="tracker" onclick="switchTab('tracker')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      <span data-i18n="navTracker">Tracker</span>
+    </button>
+    <button class="m-nav-btn" data-tab="calc" onclick="switchTab('calc')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="16" y2="11"/></svg>
+      <span data-i18n="navCalc">Calc</span>
+    </button>
+    <button class="m-nav-btn" data-tab="schemes" onclick="switchTab('schemes')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11"/></svg>
+      <span data-i18n="navSchemes">Schemes</span>
+    </button>
+    <button class="m-nav-btn" data-tab="safety" onclick="switchTab('safety')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span data-i18n="navSafety">Safety</span>
+    </button>
   </nav>
 
   <!-- ==================== ABOUT TEAM MODAL ==================== -->
-  <div id="teamModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-2 border-b border-stone-200 pb-3">
+  <div id="teamModal" class="modal-backdrop" onclick="if(event.target===this) closeTeamModal()">
+    <div class="modal-content">
+      <div class="card-header">
         <div>
-          <h2 class="text-xl font-extrabold text-emerald-950" data-i18n="modalTitle">About Team & Developers</h2>
-          <p class="text-xs font-semibold text-emerald-700 mt-0.5">Acharya Institute of Technology — AICTE Community Project</p>
+          <h2 class="section-title" data-i18n="modalTitle">About Project & Team</h2>
+          <p class="section-sub">Community Project 1BCP308 • Group 38 (2026–27)</p>
         </div>
-        <button onclick="closeTeamModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center font-bold text-stone-700">✕</button>
+        <button class="btn btn-sm btn-outline" onclick="closeTeamModal()">✕</button>
       </div>
-
-      <div class="space-y-3">
-        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-          <p class="font-bold text-emerald-950">1. Kiran Kumar M <span class="text-xs font-semibold text-emerald-700">(AIT26BECS096)</span></p>
-          <p class="text-xs text-stone-600 mt-0.5">Team Leader & Core UI / Bilingual & Voice Module</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-          <p class="font-bold text-emerald-950">2. Manoj S <span class="text-xs font-semibold text-emerald-700">(1AY25CS089)</span></p>
-          <p class="text-xs text-stone-600 mt-0.5">Income & Expense Tracker Module</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-          <p class="font-bold text-emerald-950">3. Vinay J Wadekar <span class="text-xs font-semibold text-emerald-700">(AIT26BECS300)</span></p>
-          <p class="text-xs text-stone-600 mt-0.5">Loan & Interest Calculator Module</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-          <p class="font-bold text-emerald-950">4. Darukesha SH <span class="text-xs font-semibold text-emerald-700">(AIT26BECS093)</span></p>
-          <p class="text-xs text-stone-600 mt-0.5">Govt. Schemes & Scam Safety Module</p>
-        </div>
+      <div style="font-size:0.88rem; margin-bottom:12px;">
+        <p><strong>Project:</strong> Financial Literacy Awareness App for Rural Households (GraminArtha)</p>
+        <p style="margin-top:4px;"><strong>Institution:</strong> Acharya Institute of Technology, Bengaluru</p>
+        <p style="margin-top:4px;"><strong>Guide:</strong> Prof. Rajeev Bilagi, Department of CSE</p>
       </div>
-
-      <button onclick="closeTeamModal()" class="w-full py-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-sm transition" data-i18n="closeBtn">
-        Close
-      </button>
+      <div class="team-row">
+        <strong>1. Kiran Kumar M</strong> <span style="color:var(--primary); font-weight:700;">(AIT26BECS096)</span>
+        <div style="font-size:0.8rem; color:var(--text-muted);">Team Leader, Core UI, Bilingual Engine (EN/KN) & Voice Read-Aloud</div>
+      </div>
+      <div class="team-row">
+        <strong>2. Manoj S</strong> <span style="color:var(--primary); font-weight:700;">(1AY25CS089)</span>
+        <div style="font-size:0.8rem; color:var(--text-muted);">Income & Expense Tracker (localStorage) & CSV Export</div>
+      </div>
+      <div class="team-row">
+        <strong>3. Vinay J Wadekar</strong> <span style="color:var(--primary); font-weight:700;">(AIT26BECS300)</span>
+        <div style="font-size:0.8rem; color:var(--text-muted);">Bank vs. Moneylender Loan & Savings Calculators</div>
+      </div>
+      <div class="team-row">
+        <strong>4. Darukesha SH</strong> <span style="color:var(--primary); font-weight:700;">(AIT26BECS093)</span>
+        <div style="font-size:0.8rem; color:var(--text-muted);">Govt. Schemes Hub, Scam Awareness & Safety Quiz</div>
+      </div>
+      <div style="margin-top:16px; text-align:right;">
+        <button class="btn btn-primary" onclick="closeTeamModal()" data-i18n="closeBtn">Close</button>
+      </div>
     </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
-  <script>
-    // ---------------------------------------------------------
-    // 1. BILINGUAL DICTIONARY (English & Kannada)
-    // ---------------------------------------------------------
-    let currentLang = 'en';
+  <div id="toast" class="toast"></div>
 
-    const i18n = {
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    /* -------------------- 1. STATE & I18N DICTIONARY -------------------- */
+    let currentLang = 'en';
+    let txType = 'income';
+    let txFilter = 'all';
+    let schemeFilter = 'all';
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    const STORAGE_KEY = 'graminartha_final_tx_v1';
+    const SAMPLE_FLAG_KEY = 'graminartha_sample_loaded_v1';
+
+    const I18N = {
       en: {
-        appTitle: "GraminArtha",
-        appSubtitle: "Financial Literacy Awareness App for Rural Households",
-        aboutTeamBtn: "Team",
-        navTracker: "Tracker",
-        navLoan: "Loan Calc",
-        navSchemes: "Schemes",
-        navSafety: "Safety",
-        totalBalance: "Current Balance",
-        totalIncome: "Total Income (+)",
-        totalExpense: "Total Expense (-)",
-        addEntryTitle: "Add Income or Expense",
-        incomeBtn: "+ Income",
-        expenseBtn: "- Expense",
-        selectCategory: "Select Category",
-        amountLabel: "Amount (₹)",
-        saveEntryBtn: "Save Entry",
-        historyTitle: "Recent Transactions",
-        clearAllBtn: "Clear All",
-        noTx: "No transactions yet. Add your first entry above!",
-        loanTitle: "Bank vs. Moneylender Calculator",
-        loanSubtitle: "See how much you save by taking a Bank Loan instead of a local moneylender loan.",
-        loanAmountLabel: "Loan Amount (₹)",
-        loanMonthsLabel: "Duration (Months)",
-        bankRateLabel: "Bank Interest (% per Year)",
-        lenderRateLabel: "Moneylender Rate (% per Month)",
-        bankOption: "🏦 Bank Loan",
-        recommended: "Recommended",
-        lenderOption: "⚠️ Local Moneylender",
-        highCost: "High Cost",
-        totalInterest: "Total Interest:",
-        totalRepay: "Total Repayment:",
-        youSaveLabel: "Money Saved with Bank Loan",
-        schemesTitle: "Government Schemes for Rural Households",
-        schemesSubtitle: "Tap 'Listen' to hear scheme details read aloud.",
-        listenBtn: "Listen",
-        safetyTitle: "UPI & Digital Scam Safety",
-        safetySubtitle: "Protect your hard-earned money from phone & OTP frauds.",
-        dosTitle: "Always Do",
-        dontsTitle: "Never Do",
-        helplineText: "Victim of Cyber Fraud? Call National Helpline 1930 immediately!",
-        modalTitle: "About Team & Developers",
-        closeBtn: "Close",
-        enterValidAmount: "Please enter a valid amount.",
-        entrySaved: "Entry saved!",
-        clearedMsg: "All transactions cleared."
+        brandName: 'GraminArtha',
+        brandSub: 'Financial Literacy Awareness App',
+        teamBtn: 'Team',
+        navHome: 'Home',
+        navTracker: 'Tracker',
+        navCalc: 'Calculators',
+        navSchemes: 'Schemes',
+        navSafety: 'Safety & Quiz',
+        offlineBadge: 'Offline Ready • Data saved locally on device',
+        heroTitle: 'Financial Literacy Awareness App for Rural Households',
+        heroDesc: 'Track daily income and expenses, compare bank vs. moneylender loan interest, discover government schemes, and protect your family from UPI & OTP scams—in English and Kannada.',
+        statBalance: 'Current Balance',
+        statIncome: 'Total Income',
+        statExpense: 'Total Expenses',
+        statSavingsRate: 'Savings Rate',
+        dailyTipTitle: 'Daily Financial Tip',
+        listen: 'Listen',
+        modulesHeading: 'Explore Modules',
+        mod1Title: 'Income & Expense Tracker',
+        mod1Desc: 'Log daily earnings, expenses, view charts & export CSV.',
+        mod2Title: 'Loan & Savings Calculator',
+        mod2Desc: 'Compare bank vs. moneylender rates & plan RD savings.',
+        mod3Title: 'Government Schemes Hub',
+        mod3Desc: 'PM-KISAN, Jan Dhan, PMFBY, KCC & Sukanya Samriddhi.',
+        mod4Title: 'UPI Scam Safety & Quiz',
+        mod4Desc: 'Red-flag rules, 1930 helpline & 5-question quiz.',
+        trackerTitle: 'Income & Expense Tracker',
+        trackerSub: 'Saved offline automatically on your phone or browser.',
+        typeIncome: '+ Income',
+        typeExpense: '− Expense',
+        labelAmount: 'Amount (₹)',
+        labelCategory: 'Category',
+        labelDate: 'Date',
+        labelNote: 'Note (Optional)',
+        btnAddEntry: 'Save Entry',
+        btnExportCsv: 'Export CSV Report',
+        btnClearAll: 'Clear All',
+        breakdownTitle: 'Income vs. Expense Breakdown',
+        historyTitle: 'Transaction History',
+        btnClearSample: 'Clear Sample Data',
+        filterAll: 'All',
+        filterIncome: 'Income',
+        filterExpense: 'Expense',
+        tabLoanComp: 'Bank vs. Moneylender',
+        tabRdCalc: 'RD Savings Estimator',
+        loanTitle: 'Loan Interest Comparison',
+        loanSub: 'See how much money you save by choosing a Bank Loan over a local moneylender.',
+        labelPrincipal: 'Loan Amount (₹)',
+        labelTenure: 'Tenure',
+        optMonths: 'Months',
+        optYears: 'Years',
+        labelBankRate: 'Bank Interest Rate (% per year)',
+        labelLenderRate: 'Moneylender Rate (% per month)',
+        cardBankTitle: 'Bank Loan (Formal)',
+        cardLenderTitle: 'Moneylender (Informal)',
+        lblInterest: 'Interest:',
+        lblTotalRepay: 'Total Repayment:',
+        lblMonthlyEq: 'Monthly Equivalent:',
+        exactSavedLbl: 'Exact Money Saved with Bank Loan',
+        rdTitle: 'Recurring Deposit (RD) Estimator',
+        rdSub: 'Plan your monthly savings goal with estimated bank compound interest.',
+        labelRdMonthly: 'Monthly Saving (₹)',
+        labelRdYears: 'Duration (Years)',
+        labelRdRate: 'Expected Bank Interest (% p.a.)',
+        rdDeposited: 'Total Deposited',
+        rdInterest: 'Interest Earned',
+        rdMaturity: 'Maturity Value',
+        schemesTitle: 'Government Schemes Hub',
+        schemesSub: 'Verified central welfare, banking, insurance & family savings schemes for rural households.',
+        scFarmers: 'Farmers',
+        scBanking: 'Banking',
+        scWomen: 'Women & Family',
+        scInsurance: 'Insurance',
+        emergTitle: 'Emergency Cyber Crime Helpline',
+        emergDesc: 'Lost money to UPI/OTP fraud? Call immediately or report at cybercrime.gov.in',
+        safetyTitle: 'UPI & OTP Scam Safety Rules',
+        safetySub: "Follow these golden rules to protect your family's hard-earned money.",
+        quizTitle: 'Financial Safety Quiz',
+        quizSub: 'Answer 5 quick questions and earn your Financial Literacy Badge!',
+        modalTitle: 'About Project & Team',
+        closeBtn: 'Close',
+        searchPlaceholder: 'Search schemes...',
+        notePlaceholder: 'e.g., Sold wheat / Bought seeds'
       },
       kn: {
-        appTitle: "ಗ್ರಾಮೀಣಾರ್ಥ",
-        appSubtitle: "ಗ್ರಾಮೀಣ ಆರ್ಥಿಕ ಜಾಗೃತಿ",
-        aboutTeamBtn: "ತಂಡ",
-        navTracker: "ಲೆಕ್ಕಪತ್ರ",
-        navLoan: "ಸಾಲದ ಲೆಕ್ಕ",
-        navSchemes: "ಯೋಜನೆಗಳು",
-        navSafety: "ಸುರಕ್ಷತೆ",
-        totalBalance: "ಪ್ರಸ್ತುತ ಬ್ಯಾಲೆನ್ಸ್",
-        totalIncome: "ಒಟ್ಟು ಆದಾಯ (+)",
-        totalExpense: "ಒಟ್ಟು ಖರ್ಚು (-)",
-        addEntryTitle: "ಆದಾಯ ಅಥವಾ ಖರ್ಚು ಸೇರಿಸಿ",
-        incomeBtn: "+ ಆದಾಯ",
-        expenseBtn: "- ಖರ್ಚು",
-        selectCategory: "ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-        amountLabel: "ಮೊತ್ತ (₹)",
-        saveEntryBtn: "ಉಳಿಸಿ",
-        historyTitle: "ಇತ್ತೀಚಿನ ವಹಿವಾಟುಗಳು",
-        clearAllBtn: "ಎಲ್ಲಾ ಅಳಿಸಿ",
-        noTx: "ಇನ್ನೂ ಯಾವುದೇ ವಹಿವಾಟುಗಳಿಲ್ಲ. ಮೇಲಿನಿಂದ ಸೇರಿಸಿ!",
-        loanTitle: "ಬ್ಯಾಂಕ್ vs ಲೇವಾದೇವಿದಾರರ ಸಾಲದ ಲೆಕ್ಕಾಚಾರ",
-        loanSubtitle: "ಸ್ಥಳೀಯ ಸಾಲಗಾರರಿಗಿಂತ ಬ್ಯಾಂಕ್ ಸಾಲದಿಂದ ಎಷ್ಟು ಹಣ ಉಳಿತಾಯವಾಗುತ್ತದೆ ನೋಡಿ.",
-        loanAmountLabel: "ಸಾಲದ ಮೊತ್ತ (₹)",
-        loanMonthsLabel: "ಅವಧಿ (ತಿಂಗಳುಗಳು)",
-        bankRateLabel: "ಬ್ಯಾಂಕ್ ಬಡ್ಡಿ (ವರ್ಷಕ್ಕೆ %)",
-        lenderRateLabel: "ಲೇವಾದೇವಿ ಬಡ್ಡಿ (ತಿಂಗಳಿಗೆ %)",
-        bankOption: "🏦 ಬ್ಯಾಂಕ್ ಸಾಲ",
-        recommended: "ಉತ್ತಮ ಆಯ್ಕೆ",
-        lenderOption: "⚠️ ಸ್ಥಳೀಯ ಸಾಲಗಾರ",
-        highCost: "ಅಧಿಕ ಬಡ್ಡಿ",
-        totalInterest: "ಒಟ್ಟು ಬಡ್ಡಿ:",
-        totalRepay: "ಒಟ್ಟು ಮರುಪಾವತಿ:",
-        youSaveLabel: "ಬ್ಯಾಂಕ್ ಸಾಲದಿಂದ ಉಳಿತಾಯ",
-        schemesTitle: "ಗ್ರಾಮೀಣ ಕುಟುಂಬಗಳಿಗೆ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
-        schemesSubtitle: "ಮಾಹಿತಿಯನ್ನು ಕೇಳಲು 'ಕೇಳಿ' ಬಟನ್ ಒತ್ತಿರಿ.",
-        listenBtn: "ಕೇಳಿ",
-        safetyTitle: "UPI ಮತ್ತು ಡಿಜಿಟಲ್ ವಂಚನೆ ಸುರಕ್ಷತೆ",
-        safetySubtitle: "ಫೋನ್ ಮತ್ತು OTP ವಂಚನೆಗಳಿಂದ ನಿಮ್ಮ ಹಣವನ್ನು ರಕ್ಷಿಸಿ.",
-        dosTitle: "ಯಾವಾಗಲೂ ಮಾಡಿ",
-        dontsTitle: "ಎಂದಿಗೂ ಮಾಡಬೇಡಿ",
-        helplineText: "ಸೈಬರ್ ವಂಚನೆಗೆ ಒಳಗಾದರೆ ತಕ್ಷಣ 1930 ಗೆ ಕರೆ ಮಾಡಿ!",
-        modalTitle: "ತಂಡ ಮತ್ತು ಅಭಿವೃದ್ಧಿಗಾರರ ವಿವರ",
-        closeBtn: "ಮುಚ್ಚಿ",
-        enterValidAmount: "ದಯವಿಟ್ಟು ಸರಿಯಾದ ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ.",
-        entrySaved: "ದಾಖಲೆ ಉಳಿಸಲಾಗಿದೆ!",
-        clearedMsg: "ಎಲ್ಲಾ ವಹಿವಾಟುಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ."
+        brandName: 'ಗ್ರಾಮೀಣಾರ್ಥ',
+        brandSub: 'ಗ್ರಾಮೀಣ ಆರ್ಥಿಕ ಸಾಕ್ಷರತಾ ಆ್ಯಪ್',
+        teamBtn: 'ತಂಡ',
+        navHome: 'ಮುಖಪುಟ',
+        navTracker: 'ಲೆಕ್ಕಪತ್ರ',
+        navCalc: 'ಕ್ಯಾಲ್ಕುಲೇಟರ್',
+        navSchemes: 'ಯೋಜನೆಗಳು',
+        navSafety: 'ಸುರಕ್ಷತೆ',
+        offlineBadge: 'ಆಫ್‌ಲೈನ್ ಸಿದ್ಧ • ಡೇಟಾ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ',
+        heroTitle: 'ಗ್ರಾಮೀಣ ಕುಟುಂಬಗಳಿಗಾಗಿ ಆರ್ಥಿಕ ಸಾಕ್ಷರತಾ ಜಾಗೃತಿ ಆ್ಯಪ್',
+        heroDesc: 'ದೈನಂದಿನ ಆದಾಯ ಮತ್ತು ಖರ್ಚುಗಳನ್ನು ದಾಖಲಿಸಿ, ಬ್ಯಾಂಕ್ ಮತ್ತು ಲೇವಾದೇವಿದಾರರ ಬಡ್ಡಿ ದರ ಹೋಲಿಸಿ, ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ತಿಳಿಯಿರಿ ಮತ್ತು UPI/OTP ವಂಚನೆಗಳಿಂದ ಸುರಕ್ಷಿತವಾಗಿರಿ.',
+        statBalance: 'ಪ್ರಸ್ತುತ ಉಳಿತಾಯ',
+        statIncome: 'ಒಟ್ಟು ಆದಾಯ',
+        statExpense: 'ಒಟ್ಟು ಖರ್ಚು',
+        statSavingsRate: 'ಉಳಿತಾಯ ದರ',
+        dailyTipTitle: 'ಇಂದಿನ ಆರ್ಥಿಕ ಸಲಹೆ',
+        listen: 'ಆಲಿಸಿ',
+        modulesHeading: 'ವಿಭಾಗಗಳನ್ನು ನೋಡಿ',
+        mod1Title: 'ಆದಾಯ ಮತ್ತು ಖರ್ಚು ಲೆಕ್ಕ',
+        mod1Desc: 'ದೈನಂದಿನ ವಹಿವಾಟು, ಚಾರ್ಟ್ ಮತ್ತು CSV ಡೌನ್‌ಲೋಡ್.',
+        mod2Title: 'ಸಾಲ ಮತ್ತು ಉಳಿತಾಯ ಲೆಕ್ಕ',
+        mod2Desc: 'ಬ್ಯಾಂಕ್ vs ಲೇವಾದೇವಿ ಬಡ್ಡಿ ಮತ್ತು RD ಲೆಕ್ಕಾಚಾರ.',
+        mod3Title: 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು',
+        mod3Desc: 'ಪಿಎಂ-ಕಿಸಾನ್, ಜನ್ ಧನ್, ಫಸಲ್ ಬೀಮಾ, KCC, ಸುಕನ್ಯಾ ಸಮೃದ್ಧಿ.',
+        mod4Title: 'UPI ಸುರಕ್ಷತೆ ಮತ್ತು ರಸಪ್ರಶ್ನೆ',
+        mod4Desc: 'ವಂಚನೆ ತಡೆ ನಿಯಮಗಳು, 1930 ಸಹಾಯವಾಣಿ ಮತ್ತು ಕ್ವಿಜ್.',
+        trackerTitle: 'ಆದಾಯ ಮತ್ತು ಖರ್ಚು ಟ್ರ್ಯಾಕರ್',
+        trackerSub: 'ನಿಮ್ಮ ಫೋನ್/ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಫ್‌ಲೈನ್ ಉಳಿಯುತ್ತದೆ.',
+        typeIncome: '+ ಆದಾಯ',
+        typeExpense: '− ಖರ್ಚು',
+        labelAmount: 'ಮೊತ್ತ (₹)',
+        labelCategory: 'ವರ್ಗ',
+        labelDate: 'ದಿನಾಂಕ',
+        labelNote: 'ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)',
+        btnAddEntry: 'ದಾಖಲೆ ಉಳಿಸಿ',
+        btnExportCsv: 'CSV ವರದಿ ಡೌನ್‌ಲೋಡ್',
+        btnClearAll: 'ಎಲ್ಲಾ ಅಳಿಸಿ',
+        breakdownTitle: 'ಆದಾಯ vs ಖರ್ಚು ವಿವರ',
+        historyTitle: 'ವಹಿವಾಟು ಇತಿಹಾಸ',
+        btnClearSample: 'ಮಾದರಿ ಡೇಟಾ ಅಳಿಸಿ',
+        filterAll: 'ಎಲ್ಲಾ',
+        filterIncome: 'ಆದಾಯ',
+        filterExpense: 'ಖರ್ಚು',
+        tabLoanComp: 'ಬ್ಯಾಂಕ್ vs ಲೇವಾದೇವಿ',
+        tabRdCalc: 'RD ಉಳಿತಾಯ ಲೆಕ್ಕ',
+        loanTitle: 'ಸಾಲದ ಬಡ್ಡಿ ಹೋಲಿಕೆ',
+        loanSub: 'ಸ್ಥಳೀಯ ಲೇವಾದೇವಿದಾರರಿಗಿಂತ ಬ್ಯಾಂಕ್ ಸಾಲದಿಂದ ಎಷ್ಟು ಉಳಿಯುತ್ತದೆ ನೋಡಿ.',
+        labelPrincipal: 'ಸಾಲದ ಮೊತ್ತ (₹)',
+        labelTenure: 'ಅವಧಿ',
+        optMonths: 'ತಿಂಗಳು',
+        optYears: 'ವರ್ಷ',
+        labelBankRate: 'ಬ್ಯಾಂಕ್ ಬಡ್ಡಿ ದರ (ವರ್ಷಕ್ಕೆ %)',
+        labelLenderRate: 'ಲೇವಾದೇವಿ ಬಡ್ಡಿ ದರ (ತಿಂಗಳಿಗೆ %)',
+        cardBankTitle: 'ಬ್ಯಾಂಕ್ ಸಾಲ (ಅಧಿಕೃತ)',
+        cardLenderTitle: 'ಲೇವಾದೇವಿದಾರ (ಅನಧಿಕೃತ)',
+        lblInterest: 'ಬಡ್ಡಿ:',
+        lblTotalRepay: 'ಒಟ್ಟು ಮರುಪಾವತಿ:',
+        lblMonthlyEq: 'ತಿಂಗಳ ಅಂದಾಜು:',
+        exactSavedLbl: 'ಬ್ಯಾಂಕ್ ಸಾಲದಿಂದ ಉಳಿಯುವ ನಿಖರ ಹಣ',
+        rdTitle: 'ಆರ್‌ಡಿ (RD) ಉಳಿತಾಯ ಅಂದಾಜು',
+        rdSub: 'ಬ್ಯಾಂಕ್ ಬಡ್ಡಿಯೊಂದಿಗೆ ನಿಮ್ಮ ಮಾಸಿಕ ಉಳಿತಾಯದ ಬೆಳವಣಿಗೆ ನೋಡಿ.',
+        labelRdMonthly: 'ತಿಂಗಳ ಉಳಿತಾಯ (₹)',
+        labelRdYears: 'ಅವಧಿ (ವರ್ಷಗಳು)',
+        labelRdRate: 'ಬ್ಯಾಂಕ್ ಬಡ್ಡಿ ದರ (ವರ್ಷಕ್ಕೆ %)',
+        rdDeposited: 'ಒಟ್ಟು ಜಮಾ',
+        rdInterest: 'ಬಡ್ಡಿ ಆದಾಯ',
+        rdMaturity: 'ಪಕ್ವತಾ ಮೊತ್ತ',
+        schemesTitle: 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಮಾಹಿತಿ',
+        schemesSub: 'ಗ್ರಾಮೀಣ ಕುಟುಂಬಗಳಿಗಾಗಿ ಪ್ರಮುಖ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು.',
+        scFarmers: 'ರೈತರು',
+        scBanking: 'ಬ್ಯಾಂಕಿಂಗ್',
+        scWomen: 'ಮಹಿಳೆ & ಕುಟುಂಬ',
+        scInsurance: 'ವಿಮೆ',
+        emergTitle: 'ತುರ್ತು ಸೈಬರ್ ಕ್ರೈಮ್ ಸಹಾಯವಾಣಿ',
+        emergDesc: 'UPI/OTP ವಂಚನೆಯಾಗಿದೆಯೇ? ತಕ್ಷಣ 1930 ಕ್ಕೆ ಕರೆ ಮಾಡಿ ಅಥವಾ cybercrime.gov.in ನಲ್ಲಿ ದೂರು ನೀಡಿ.',
+        safetyTitle: 'UPI ಮತ್ತು OTP ಸುರಕ್ಷತಾ ನಿಯಮಗಳು',
+        safetySub: 'ನಿಮ್ಮ ಕುಟುಂಬದ ಹಣವನ್ನು ರಕ್ಷಿಸಲು ಈ ನಿಯಮಗಳನ್ನು ಪಾಲಿಸಿ.',
+        quizTitle: 'ಆರ್ಥಿಕ ಸುರಕ್ಷತಾ ರಸಪ್ರಶ್ನೆ',
+        quizSub: '5 ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ ಆರ್ಥಿಕ ಸಾಕ್ಷರತಾ ಬ್ಯಾಡ್ಜ್ ಪಡೆಯಿರಿ!',
+        modalTitle: 'ಯೋಜನೆ ಮತ್ತು ತಂಡದ ವಿವರ',
+        closeBtn: 'ಮುಚ್ಚಿ',
+        searchPlaceholder: 'ಯೋಜನೆ ಹುಡುಕಿ...',
+        notePlaceholder: 'ಉದಾ: ಭತ್ತ ಮಾರಾಟ / ಬೀಜ ಖರೀದಿ'
       }
     };
+
+    const DAILY_TIPS = [
+      {
+        en: 'Always keep at least 10% of every harvest or wage earning in a bank savings account for medical or crop emergencies.',
+        kn: 'ಆರೋಗ್ಯ ಅಥವಾ ಬೆಳೆ ತುರ್ತು ಪರಿಸ್ಥಿತಿಗಾಗಿ ಪ್ರತಿ ಆದಾಯದಲ್ಲಿ ಕನಿಷ್ಠ 10% ಹಣವನ್ನು ಬ್ಯಾಂಕ್ ಖಾತೆಯಲ್ಲಿ ಉಳಿಸಿ.'
+      },
+      {
+        en: 'A local moneylender charging 3% per month actually charges 36% per year—over 5 times higher than a 7% bank crop loan!',
+        kn: 'ತಿಂಗಳಿಗೆ 3% ಬಡ್ಡಿ ಎಂದರೆ ವರ್ಷಕ್ಕೆ 36% ಬಡ್ಡಿ. ಇದು 7% ಬ್ಯಾಂಕ್ ಕೃಷಿ ಸಾಲಕ್ಕಿಂತ 5 ಪಟ್ಟು ಹೆಚ್ಚು!'
+      },
+      {
+        en: 'You never need to enter your UPI PIN or scan a QR code to RECEIVE money. PIN is only for sending money.',
+        kn: 'ಹಣ ಪಡೆಯಲು UPI ಪಿನ್ ಹಾಕುವ ಅಥವಾ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ. ಪಿನ್ ಕೇವಲ ಹಣ ಕಳುಹಿಸಲು ಮಾತ್ರ.'
+      }
+    ];
+
+    const CATEGORIES = {
+      income: [
+        { id: 'crop', en: 'Crop/Harvest Sale', kn: 'ಬೆಳೆ/ಕಟಾವು ಮಾರಾಟ' },
+        { id: 'wages', en: 'Daily Wages', kn: 'ದಿನಗೂಲಿ' },
+        { id: 'dairy', en: 'Dairy/Livestock', kn: 'ಹೈನುಗಾರಿಕೆ/ಪಶುಪಾಲನೆ' },
+        { id: 'other_inc', en: 'Other Income', kn: 'ಇತರೆ ಆದಾಯ' }
+      ],
+      expense: [
+        { id: 'groceries', en: 'Groceries', kn: 'ದಿನಸಿ/ಆಹಾರ' },
+        { id: 'seeds', en: 'Seeds/Fertilizer', kn: 'ಬೀಜ/ಗೊಬ್ಬರ' },
+        { id: 'medical', en: 'Medical', kn: 'ವೈದ್ಯಕೀಯ/ಆರೋಗ್ಯ' },
+        { id: 'education', en: 'Education', kn: 'ಶಿಕ್ಷಣ' },
+        { id: 'bills', en: 'Electricity/Bills', kn: 'ವಿದ್ಯುತ್/ಬಿಲ್' },
+        { id: 'other_exp', en: 'Other Expense', kn: 'ಇತರೆ ಖರ್ಚು' }
+      ]
+    };
+
+    const SCHEMES = [
+      {
+        id: 'pmkisan',
+        cats: ['farmers'],
+        title: { en: 'PM-KISAN Samman Nidhi', kn: 'ಪಿಎಂ-ಕಿಸಾನ್ ಸಮ್ಮಾನ್ ನಿಧಿ' },
+        tag: { en: 'Farmers', kn: 'ರೈತರು' },
+        benefits: {
+          en: '₹6,000 per year in 3 equal installments of ₹2,000 directly into bank account (DBT).',
+          kn: 'ವರ್ಷಕ್ಕೆ ₹6,000 (3 ಕಂತುಗಳಲ್ಲಿ ₹2,000) ನೇರವಾಗಿ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಜಮಾ.'
+        },
+        eligibility: {
+          en: 'All landholding farmer families with cultivable land (subject to exclusions).',
+          kn: 'ಕೃಷಿ ಭೂಮಿ ಹೊಂದಿರುವ ಎಲ್ಲಾ ಅರ್ಹ ರೈತ ಕುಟುಂಬಗಳು.'
+        },
+        docs: {
+          en: 'Aadhaar card, Land ownership records (RTC/Pahani), Bank passbook.',
+          kn: 'ಆಧಾರ್ ಕಾರ್ಡ್, ಪಹಣಿ (RTC), ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್.'
+        },
+        portal: 'pmkisan.gov.in / CSC Center'
+      },
+      {
+        id: 'pmjdy',
+        cats: ['banking'],
+        title: { en: 'Pradhan Mantri Jan Dhan Yojana (PMJDY)', kn: 'ಪ್ರಧಾನ ಮಂತ್ರಿ ಜನ್ ಧನ್ ಯೋಜನೆ' },
+        tag: { en: 'Banking', kn: 'ಬ್ಯಾಂಕಿಂಗ್' },
+        benefits: {
+          en: 'Zero-balance savings account, RuPay debit card, ₹2 lakh accident insurance & direct DBT.',
+          kn: 'ಶೂನ್ಯ ಬ್ಯಾಲೆನ್ಸ್ ಖಾತೆ, ರುಪೇ ಕಾರ್ಡ್, ₹2 ಲಕ್ಷ ಅಪಘಾತ ವಿಮೆ ಮತ್ತು ನೇರ ಸಬ್ಸಿಡಿ.'
+        },
+        eligibility: {
+          en: 'Any Indian citizen aged 10+ without an existing bank account.',
+          kn: '10 ವರ್ಷ ಮೇಲ್ಪಟ್ಟ ಯಾವುದೇ ಭಾರತೀಯ ನಾಗರಿಕ.'
+        },
+        docs: {
+          en: 'Aadhaar card or Voter ID / Job Card / Passport photo.',
+          kn: 'ಆಧಾರ್ ಕಾರ್ಡ್ / ಮತದಾರರ ಗುರುತಿನ ಚೀಟಿ ಮತ್ತು ಭಾವಚಿತ್ರ.'
+        },
+        portal: 'pmjdy.gov.in / Nearest Bank Branch'
+      },
+      {
+        id: 'pmfby',
+        cats: ['farmers', 'insurance'],
+        title: { en: 'Pradhan Mantri Fasal Bima Yojana (PMFBY)', kn: 'ಪ್ರಧಾನ ಮಂತ್ರಿ ಫಸಲ್ ಬೀಮಾ ಯೋಜನೆ' },
+        tag: { en: 'Insurance', kn: 'ವಿಮೆ' },
+        benefits: {
+          en: 'Crop insurance against drought, flood, pests & diseases. Farmer pays only 2% (Kharif) or 1.5% (Rabi) premium.',
+          kn: 'ಬರ, ನೆರೆ, ಕೀಟಬಾಧೆಯಿಂದ ಬೆಳೆ ನಷ್ಟಕ್ಕೆ ವಿಮೆ. ರೈತರಿಗೆ ಕೇವಲ 2% (ಖರೀಫ್) / 1.5% (ರಬಿ) ಪ್ರೀಮಿಯಂ.'
+        },
+        eligibility: {
+          en: 'All farmers growing notified crops in notified areas (loanee & non-loanee).',
+          kn: 'ಅಧಿಸೂಚಿತ ಬೆಳೆಗಳನ್ನು ಬೆಳೆಯುವ ಎಲ್ಲಾ ರೈತರು.'
+        },
+        docs: {
+          en: 'Aadhaar, Land record/RTC, Sowing certificate, Bank passbook.',
+          kn: 'ಆಧಾರ್, ಪಹಣಿ, ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ, ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್.'
+        },
+        portal: 'pmfby.gov.in / Bank / CSC'
+      },
+      {
+        id: 'kcc',
+        cats: ['farmers', 'banking'],
+        title: { en: 'Kisan Credit Card (KCC)', kn: 'ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ (KCC)' },
+        tag: { en: 'Farmers', kn: 'ರೈತರು' },
+        benefits: {
+          en: 'Short-term crop loans up to ₹3 lakh at low interest (~7% p.a., or 4% with timely repayment subsidy).',
+          kn: 'ಸಕಾಲಿಕ ಮರುಪಾವತಿಯಲ್ಲಿ ಕೇವಲ 4% ರಿಂದ 7% ವಾರ್ಷಿಕ ಬಡ್ಡಿಯಲ್ಲಿ ₹3 ಲಕ್ಷದವರೆಗೆ ಕೃಷಿ ಸಾಲ.'
+        },
+        eligibility: {
+          en: 'Owner cultivators, tenant farmers, dairy & fisheries farmers.',
+          kn: 'ರೈತರು, ಹೈನುಗಾರರು ಮತ್ತು ಮೀನುಗಾರರು.'
+        },
+        docs: {
+          en: 'Aadhaar, PAN, Land record (RTC), Passport size photos.',
+          kn: 'ಆಧಾರ್, ಪ್ಯಾನ್, ಪಹಣಿ (RTC), ಭಾವಚಿತ್ರ.'
+        },
+        portal: 'Nearest Co-operative / Public Sector Bank'
+      },
+      {
+        id: 'ssy',
+        cats: ['women', 'banking'],
+        title: { en: 'Sukanya Samriddhi Yojana (SSY)', kn: 'ಸುಕನ್ಯಾ ಸಮೃದ್ಧಿ ಯೋಜನೆ' },
+        tag: { en: 'Women & Family', kn: 'ಮಹಿಳೆ & ಕುಟುಂಬ' },
+        benefits: {
+          en: 'High government-backed interest savings account for girl child education & marriage with tax benefits.',
+          kn: 'ಹೆಣ್ಣು ಮಗುವಿನ ಶಿಕ್ಷಣ ಮತ್ತು ಭವಿಷ್ಯಕ್ಕಾಗಿ ಹೆಚ್ಚಿನ ಬಡ್ಡಿ ದರದ ಸರ್ಕಾರಿ ಉಳಿತಾಯ ಯೋಜನೆ.'
+        },
+        eligibility: {
+          en: 'Parents/guardians of a girl child below 10 years of age.',
+          kn: '10 ವರ್ಷದೊಳಗಿನ ಹೆಣ್ಣು ಮಗುವಿನ ಪೋಷಕರು.'
+        },
+        docs: {
+          en: 'Girl child birth certificate, Parent Aadhaar & address proof.',
+          kn: 'ಮಗುವಿನ ಜನನ ಪ್ರಮಾಣಪತ್ರ, ಪೋಷಕರ ಆಧಾರ್.'
+        },
+        portal: 'Post Office / Authorized Banks'
+      }
+    ];
+
+    const SAFETY_RULES = [
+      {
+        enTitle: 'Never Share OTP or UPI PIN',
+        knTitle: 'OTP ಅಥವಾ UPI ಪಿನ್ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ',
+        enDesc: 'Banks, police, or government officials will NEVER call and ask for your OTP, ATM PIN, or UPI PIN.',
+        knDesc: 'ಬ್ಯಾಂಕ್ ಅಥವಾ ಸರ್ಕಾರಿ ಅಧಿಕಾರಿಗಳು ಎಂದಿಗೂ ಕರೆ ಮಾಡಿ ನಿಮ್ಮ OTP, ATM ಪಿನ್ ಅಥವಾ UPI ಪಿನ್ ಕೇಳುವುದಿಲ್ಲ.'
+      },
+      {
+        enTitle: 'QR Code Is ONLY to Send Money',
+        knTitle: 'QR ಕೋಡ್ ಕೇವಲ ಹಣ ಕಳುಹಿಸಲು ಮಾತ್ರ',
+        enDesc: 'If someone asks you to scan a QR code or enter PIN to "receive" payment, it is 100% a scam.',
+        knDesc: 'ಹಣ ಪಡೆಯಲು QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ ಪಿನ್ ಹಾಕಿ ಎಂದು ಯಾರಾದರೂ ಹೇಳಿದರೆ ಅದು 100% ವಂಚನೆ.'
+      },
+      {
+        enTitle: 'Avoid Fake KYC Calls & Screen Apps',
+        knTitle: 'ನಕಲಿ KYC ಕರೆ ಮತ್ತು ಆ್ಯಪ್‌ಗಳಿಂದ ದೂರವಿರಿ',
+        enDesc: 'Never download apps like AnyDesk or TeamViewer on a stranger’s request—they can steal your bank money.',
+        knDesc: 'ಅಪರಿಚಿತರು ಹೇಳಿದ AnyDesk / TeamViewer ನಂತಹ ಆ್ಯಪ್‌ಗಳನ್ನು ಎಂದಿಗೂ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಡಿ.'
+      },
+      {
+        enTitle: 'Verify Caller Before Sending Money',
+        knTitle: 'ಹಣ ಕಳುಹಿಸುವ ಮೊದಲು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ',
+        enDesc: 'If a friend or relative asks for urgent money on WhatsApp, call them directly on their phone first.',
+        knDesc: 'ಸ್ನೇಹಿತರು ಅಥವಾ ಸಂಬಂಧಿಕರು ತುರ್ತು ಹಣ ಕೇಳಿದರೆ ಮೊದಲು ನೇರವಾಗಿ ಫೋನ್ ಮಾಡಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.'
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: { en: 'To RECEIVE money from a buyer on UPI, what must you do?', kn: 'UPI ಮೂಲಕ ಹಣ ಪಡೆಯಲು ನೀವು ಏನು ಮಾಡಬೇಕು?' },
+        opts: [
+          { en: 'Enter your UPI PIN', kn: 'ನಿಮ್ಮ UPI ಪಿನ್ ನಮೂದಿಸಬೇಕು' },
+          { en: 'Scan their QR code', kn: 'ಅವರ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಬೇಕು' },
+          { en: 'Nothing—just share your UPI ID/number', kn: 'ಏನೂ ಬೇಡ—ನಿಮ್ಮ UPI ಐಡಿ/ನಂಬರ್ ಮಾತ್ರ ನೀಡಿ' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'UPI PIN and QR scanning are ONLY for sending money, never for receiving.',
+          kn: 'UPI ಪಿನ್ ಮತ್ತು QR ಸ್ಕ್ಯಾನ್ ಹಣ ಕಳುಹಿಸಲು ಮಾತ್ರ, ಪಡೆಯಲು ಅಲ್ಲ.'
+        }
+      },
+      {
+        q: { en: 'A caller says your KYC expired and asks for your 6-digit OTP. What should you do?', kn: 'KYC ಮುಗಿದಿದೆ ಎಂದು ಕರೆ ಮಾಡಿ OTP ಕೇಳಿದರೆ ನೀವು ಏನು ಮಾಡಬೇಕು?' },
+        opts: [
+          { en: 'Tell them the OTP quickly', kn: 'ತಕ್ಷಣ OTP ಹೇಳಬೇಕು' },
+          { en: 'Hang up immediately and never share OTP', kn: 'ತಕ್ಷಣ ಕರೆ ಕಡಿತಗೊಳಿಸಿ OTP ಹೇಳಬೇಡಿ' },
+          { en: 'Forward the SMS to them', kn: 'SMS ಫಾರ್ವರ್ಡ್ ಮಾಡಬೇಕು' }
+        ],
+        ans: 1,
+        exp: {
+          en: 'Banks never ask for OTP over phone. Always visit your branch directly for KYC.',
+          kn: 'ಬ್ಯಾಂಕ್ ಎಂದಿಗೂ ಫೋನ್‌ನಲ್ಲಿ OTP ಕೇಳುವುದಿಲ್ಲ. KYC ಗಾಗಿ ಬ್ಯಾಂಕ್ ಶಾಖೆಗೆ ಭೇಟಿ ನೀಡಿ.'
+        }
+      },
+      {
+        q: { en: 'If a moneylender charges 3% interest PER MONTH, what is the yearly rate?', kn: 'ಲೇವಾದೇವಿದಾರರು ತಿಂಗಳಿಗೆ 3% ಬಡ್ಡಿ ವಿಧಿಸಿದರೆ ವರ್ಷಕ್ಕೆ ಎಷ್ಟು?' },
+        opts: [
+          { en: '3% per year', kn: 'ವರ್ಷಕ್ಕೆ 3%' },
+          { en: '12% per year', kn: 'ವರ್ಷಕ್ಕೆ 12%' },
+          { en: '36% per year', kn: 'ವರ್ಷಕ್ಕೆ 36%' }
+        ],
+        ans: 2,
+        exp: {
+          en: '3% × 12 months = 36% per year! A 7% bank crop loan saves huge money.',
+          kn: '3% × 12 ತಿಂಗಳು = ವರ್ಷಕ್ಕೆ 36%! ಬ್ಯಾಂಕ್ ಸಾಲದಿಂದ ಭಾರಿ ಉಳಿತಾಯವಾಗುತ್ತದೆ.'
+        }
+      },
+      {
+        q: { en: 'Which number should you call immediately after losing money to UPI fraud?', kn: 'UPI ವಂಚನೆಯಿಂದ ಹಣ ಕಳೆದುಕೊಂಡರೆ ತಕ್ಷಣ ಯಾವ ನಂಬರ್‌ಗೆ ಕರೆ ಮಾಡಬೇಕು?' },
+        opts: [
+          { en: '1930 (National Cyber Crime Helpline)', kn: '1930 (ರಾಷ್ಟ್ರೀಯ ಸೈಬರ್ ಕ್ರೈಮ್ ಸಹಾಯವಾಣಿ)' },
+          { en: '100 only next week', kn: 'ಮುಂದಿನ ವಾರ 100' },
+          { en: 'Call the scammer back', kn: 'ವಂಚಕರಿಗೆ ಮತ್ತೆ ಕರೆ ಮಾಡುವುದು' }
+        ],
+        ans: 0,
+        exp: {
+          en: 'Calling 1930 immediately helps freeze the stolen money before scammers withdraw it.',
+          kn: 'ತಕ್ಷಣ 1930 ಕ್ಕೆ ಕರೆ ಮಾಡುವುದರಿಂದ ಹಣವನ್ನು ತಡೆಹಿಡಿಯಲು ಸಹಾಯವಾಗುತ್ತದೆ.'
+        }
+      },
+      {
+        q: { en: 'Which scheme gives ₹6,000/year directly to eligible farmer bank accounts?', kn: 'ಅರ್ಹ ರೈತರ ಖಾತೆಗೆ ವರ್ಷಕ್ಕೆ ₹6,000 ನೀಡುವ ಯೋಜನೆ ಯಾವುದು?' },
+        opts: [
+          { en: 'PM-KISAN Samman Nidhi', kn: 'ಪಿಎಂ-ಕಿಸಾನ್ ಸಮ್ಮಾನ್ ನಿಧಿ' },
+          { en: 'Sukanya Samriddhi Yojana', kn: 'ಸುಕನ್ಯಾ ಸಮೃದ್ಧಿ ಯೋಜನೆ' },
+          { en: 'AnyDesk App', kn: 'ಎನಿಡೆಸ್ಕ್ ಆ್ಯಪ್' }
+        ],
+        ans: 0,
+        exp: {
+          en: 'PM-KISAN transfers ₹6,000 yearly in 3 installments of ₹2,000 via DBT.',
+          kn: 'ಪಿಎಂ-ಕಿಸಾನ್ ಯೋಜನೆಯಡಿ ವರ್ಷಕ್ಕೆ 3 ಕಂತುಗಳಲ್ಲಿ ₹6,000 ಜಮಾ ಆಗುತ್ತದೆ.'
+        }
+      }
+    ];
+
+    /* -------------------- 2. HELPERS -------------------- */
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast(currentLang === 'en' ? 'Voice read-aloud not supported on this browser.' : 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಸೌಲಭ್ಯ ಲಭ್ಯವಿಲ್ಲ.');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = currentLang === 'kn' ? 'kn-IN' : 'en-IN';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('Audio playback unavailable.');
+      }
+    }
+
+    /* -------------------- 3. NAVIGATION & LANGUAGE -------------------- */
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.querySelectorAll('.d-nav-btn, .m-nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     function toggleLanguage() {
       currentLang = currentLang === 'en' ? 'kn' : 'en';
       document.getElementById('langToggleLabel').textContent = currentLang === 'en' ? 'ಕನ್ನಡ' : 'English';
       applyTranslations();
-      renderCategories();
-      renderTransactions();
-      renderSchemes();
-      renderSafetyLists();
+      populateCategories();
+      renderAll();
     }
 
     function applyTranslations() {
-      const dict = i18n[currentLang];
+      const dict = I18N[currentLang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
       });
+      document.getElementById('schemeSearch').placeholder = dict.searchPlaceholder;
+      document.getElementById('txNote').placeholder = dict.notePlaceholder;
+      const tip = DAILY_TIPS[new Date().getDate() % DAILY_TIPS.length];
+      document.getElementById('dailyTipText').textContent = tip[currentLang];
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 2500);
+    function speakDailyTip() {
+      const tip = DAILY_TIPS[new Date().getDate() % DAILY_TIPS.length];
+      speakText(tip[currentLang]);
     }
 
-    // ---------------------------------------------------------
-    // 2. TAB NAVIGATION
-    // ---------------------------------------------------------
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.getElementById(`tab-${tabName}`).classList.add('active');
+    function openTeamModal() { document.getElementById('teamModal').classList.add('open'); }
+    function closeTeamModal() { document.getElementById('teamModal').classList.remove('open'); }
 
-      // Desktop nav styling
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.getAttribute('data-tab') === tabName) {
-          btn.classList.add('bg-white', 'text-emerald-900', 'shadow');
-          btn.classList.remove('text-emerald-100', 'hover:bg-emerald-800');
-        } else {
-          btn.classList.remove('bg-white', 'text-emerald-900', 'shadow');
-          btn.classList.add('text-emerald-100', 'hover:bg-emerald-800');
-        }
-      });
-
-      // Mobile nav styling
-      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
-        if (btn.getAttribute('data-tab') === tabName) {
-          btn.classList.add('text-emerald-800', 'bg-emerald-50', 'font-bold');
-          btn.classList.remove('text-stone-600', 'font-semibold');
-        } else {
-          btn.classList.remove('text-emerald-800', 'bg-emerald-50', 'font-bold');
-          btn.classList.add('text-stone-600', 'font-semibold');
-        }
-      });
+    /* -------------------- 4. INCOME & EXPENSE TRACKER -------------------- */
+    function getTransactions() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
     }
 
-    // ---------------------------------------------------------
-    // 3. MODULE 1: INCOME & EXPENSE TRACKER (localStorage)
-    // ---------------------------------------------------------
-    const categories = [
-      { id: 'crop', icon: '🌾', en: 'Crop Sale', kn: 'ಬೆಳೆ ಮಾರಾಟ' },
-      { id: 'wage', icon: '👷', en: 'Daily Wage', kn: 'ದಿನಗೂಲಿ' },
-      { id: 'seeds', icon: '🌱', en: 'Seeds/Fertilizer', kn: 'ಬೀಜ/ಗೊಬ್ಬರ' },
-      { id: 'groceries', icon: '🛒', en: 'Groceries', kn: 'ದಿನಸಿ' },
-      { id: 'savings', icon: '🏦', en: 'Savings', kn: 'ಉಳಿತಾಯ' }
-    ];
+    function saveTransactions(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
 
-    let selectedTxType = 'income';
-    let selectedCategory = 'crop';
-    let transactions = JSON.parse(localStorage.getItem('graminArtha_tx') || '[]');
+    function seedSampleDataIfEmpty() {
+      if (!localStorage.getItem(STORAGE_KEY) && !localStorage.getItem(SAMPLE_FLAG_KEY)) {
+        const today = new Date().toISOString().split('T')[0];
+        const sample = [
+          { id: 1, type: 'income', amount: 8500, category: 'crop', date: today, note: 'Harvest Sale (Sample)', isSample: true },
+          { id: 2, type: 'income', amount: 2400, category: 'dairy', date: today, note: 'Milk Society (Sample)', isSample: true },
+          { id: 3, type: 'expense', amount: 1800, category: 'seeds', date: today, note: 'Fertilizer Bag (Sample)', isSample: true },
+          { id: 4, type: 'expense', amount: 1200, category: 'groceries', date: today, note: 'Monthly Ration (Sample)', isSample: true },
+          { id: 5, type: 'expense', amount: 450, category: 'bills', date: today, note: 'Electricity Bill (Sample)', isSample: true }
+        ];
+        saveTransactions(sample);
+        localStorage.setItem(SAMPLE_FLAG_KEY, '1');
+      }
+    }
 
     function setTxType(type) {
-      selectedTxType = type;
-      const incBtn = document.getElementById('typeIncomeBtn');
-      const expBtn = document.getElementById('typeExpenseBtn');
-      if (type === 'income') {
-        incBtn.className = 'py-2.5 rounded-lg font-bold text-sm bg-emerald-700 text-white shadow transition';
-        expBtn.className = 'py-2.5 rounded-lg font-bold text-sm text-stone-700 hover:bg-stone-200 transition';
-      } else {
-        expBtn.className = 'py-2.5 rounded-lg font-bold text-sm bg-rose-600 text-white shadow transition';
-        incBtn.className = 'py-2.5 rounded-lg font-bold text-sm text-stone-700 hover:bg-stone-200 transition';
-      }
+      txType = type;
+      document.getElementById('btnTypeIncome').className = 'type-btn ' + (type === 'income' ? 'active-inc' : '');
+      document.getElementById('btnTypeExpense').className = 'type-btn ' + (type === 'expense' ? 'active-exp' : '');
+      populateCategories();
     }
 
-    function renderCategories() {
-      const grid = document.getElementById('categoryGrid');
-      grid.innerHTML = categories.map(cat => {
-        const active = cat.id === selectedCategory;
-        const label = currentLang === 'en' ? cat.en : cat.kn;
-        return `
-          <button
-            type="button"
-            onclick="selectCategory('${cat.id}')"
-            class="p-2.5 rounded-xl border text-left flex items-center gap-2 text-sm font-semibold transition ${
-              active
-                ? 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500/30'
-                : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
-            }"
-          >
-            <span class="text-lg">${cat.icon}</span>
-            <span class="truncate">${label}</span>
-          </button>
-        `;
-      }).join('');
+    function populateCategories() {
+      const sel = document.getElementById('txCategory');
+      sel.innerHTML = '';
+      CATEGORIES[txType].forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = c[currentLang];
+        sel.appendChild(opt);
+      });
     }
 
-    function selectCategory(id) {
-      selectedCategory = id;
-      renderCategories();
+    function getCategoryLabel(catId) {
+      const all = [...CATEGORIES.income, ...CATEGORIES.expense];
+      const found = all.find(c => c.id === catId);
+      return found ? found[currentLang] : catId;
     }
 
-    function addTransaction() {
-      const amountInput = document.getElementById('txAmount');
-      const amount = parseFloat(amountInput.value);
-      if (isNaN(amount) || amount <= 0) {
-        showToast(i18n[currentLang].enterValidAmount);
-        return;
-      }
-
-      const tx = {
+    function addTransaction(e) {
+      e.preventDefault();
+      const amount = parseFloat(document.getElementById('txAmount').value);
+      if (!amount || amount <= 0) return;
+      const list = getTransactions();
+      list.unshift({
         id: Date.now(),
-        type: selectedTxType,
-        category: selectedCategory,
-        amount: amount,
-        date: new Date().toLocaleDateString()
-      };
-
-      transactions.unshift(tx);
-      localStorage.setItem('graminArtha_tx', JSON.stringify(transactions));
-      amountInput.value = '';
-      renderTransactions();
-      showToast(i18n[currentLang].entrySaved);
+        type: txType,
+        amount,
+        category: document.getElementById('txCategory').value,
+        date: document.getElementById('txDate').value,
+        note: document.getElementById('txNote').value.trim()
+      });
+      saveTransactions(list);
+      document.getElementById('txAmount').value = '';
+      document.getElementById('txNote').value = '';
+      renderTracker();
+      showToast(currentLang === 'en' ? 'Entry saved offline!' : 'ದಾಖಲೆ ಉಳಿಸಲಾಗಿದೆ!');
     }
 
     function deleteTransaction(id) {
-      transactions = transactions.filter(t => t.id !== id);
-      localStorage.setItem('graminArtha_tx', JSON.stringify(transactions));
-      renderTransactions();
+      const list = getTransactions().filter(t => t.id !== id);
+      saveTransactions(list);
+      renderTracker();
     }
 
     function clearAllTransactions() {
-      transactions = [];
-      localStorage.setItem('graminArtha_tx', JSON.stringify(transactions));
-      renderTransactions();
-      showToast(i18n[currentLang].clearedMsg);
+      const msg = currentLang === 'en'
+        ? 'Clear all recorded transactions? This cannot be undone.'
+        : 'ಎಲ್ಲಾ ವಹಿವಾಟುಗಳನ್ನು ಅಳಿಸಬೇಕೆ?';
+      if (confirm(msg)) {
+        saveTransactions([]);
+        renderTracker();
+        showToast(currentLang === 'en' ? 'All transactions cleared.' : 'ಎಲ್ಲಾ ದಾಖಲೆ ಅಳಿಸಲಾಗಿದೆ.');
+      }
     }
 
-    function renderTransactions() {
-      let totalInc = 0;
-      let totalExp = 0;
-      transactions.forEach(t => {
-        if (t.type === 'income') totalInc += t.amount;
-        else totalExp += t.amount;
+    function setTxFilter(f) {
+      txFilter = f;
+      document.querySelectorAll('[data-txfilter]').forEach(c => {
+        c.classList.toggle('active', c.dataset.txfilter === f);
       });
-      const balance = totalInc - totalExp;
+      renderTracker();
+    }
 
-      document.getElementById('balanceDisplay').textContent = `₹ ${balance.toLocaleString('en-IN')}`;
-      document.getElementById('incomeDisplay').textContent = `₹ ${totalInc.toLocaleString('en-IN')}`;
-      document.getElementById('expenseDisplay').textContent = `₹ ${totalExp.toLocaleString('en-IN')}`;
+    function exportCSV() {
+      const list = getTransactions();
+      if (!list.length) {
+        showToast(currentLang === 'en' ? 'No transactions to export.' : 'ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ದಾಖಲೆಗಳಿಲ್ಲ.');
+        return;
+      }
+      let csv = 'Date,Type,Category,Amount (INR),Note\n';
+      list.forEach(t => {
+        const noteSafe = (t.note || '').replace(/"/g, '""');
+        csv += `"${t.date}","${t.type}","${getCategoryLabel(t.category)}",${t.amount},"${noteSafe}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'GraminArtha_Report.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(currentLang === 'en' ? 'CSV report downloaded!' : 'CSV ವರದಿ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!');
+    }
 
-      const list = document.getElementById('txList');
-      if (transactions.length === 0) {
-        list.innerHTML = `<p class="text-sm text-stone-500 text-center py-4">${i18n[currentLang].noTx}</p>`;
+    function renderTracker() {
+      const list = getTransactions();
+      let inc = 0, exp = 0;
+      const catTotals = {};
+      let hasSample = false;
+
+      list.forEach(t => {
+        if (t.isSample) hasSample = true;
+        if (t.type === 'income') inc += t.amount;
+        else {
+          exp += t.amount;
+          catTotals[t.category] = (catTotals[t.category] || 0) + t.amount;
+        }
+      });
+
+      const bal = inc - exp;
+      const rate = inc > 0 ? Math.max(0, Math.round(((inc - exp) / inc) * 100)) : 0;
+
+      // Dashboard stats
+      document.getElementById('dashBalance').textContent = formatINR(bal);
+      document.getElementById('dashIncome').textContent = formatINR(inc);
+      document.getElementById('dashExpense').textContent = formatINR(exp);
+      document.getElementById('dashSavingsRate').textContent = rate + '%';
+
+      // Visual Breakdown bars
+      const maxVal = Math.max(inc, exp, 1);
+      document.getElementById('chartIncVal').textContent = formatINR(inc);
+      document.getElementById('chartExpVal').textContent = formatINR(exp);
+      document.getElementById('chartIncBar').style.width = (inc / maxVal * 100) + '%';
+      document.getElementById('chartExpBar').style.width = (exp / maxVal * 100) + '%';
+
+      // Top spending categories
+      const topWrap = document.getElementById('topCategoriesWrap');
+      const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]).slice(0, 3);
+      if (sortedCats.length) {
+        topWrap.innerHTML = `<div style="font-size:0.8rem; font-weight:800; color:var(--text-muted); margin-bottom:8px;">${currentLang === 'en' ? 'TOP SPENDING CATEGORIES' : 'ಹೆಚ್ಚಿನ ಖರ್ಚಿನ ವರ್ಗಗಳು'}</div>` +
+          sortedCats.map(([cid, amt]) => {
+            const pct = exp > 0 ? Math.round((amt / exp) * 100) : 0;
+            return `<div class="bar-wrap" style="margin-bottom:8px;">
+              <div class="bar-label-row"><span>${getCategoryLabel(cid)}</span><span>${formatINR(amt)} (${pct}%)</span></div>
+              <div class="bar-track" style="height:10px;"><div class="bar-fill" style="width:${pct}%; background:#d97706;"></div></div>
+            </div>`;
+          }).join('');
+      } else {
+        topWrap.innerHTML = '';
+      }
+
+      document.getElementById('btnClearSample').style.display = hasSample ? 'inline-flex' : 'none';
+
+      // List
+      const filtered = txFilter === 'all' ? list : list.filter(t => t.type === txFilter);
+      const listEl = document.getElementById('txList');
+      if (!filtered.length) {
+        listEl.innerHTML = `<p style="font-size:0.9rem; color:var(--text-muted); text-align:center; padding:16px;">${currentLang === 'en' ? 'No transactions found.' : 'ಯಾವುದೇ ವಹಿವಾಟುಗಳಿಲ್ಲ.'}</p>`;
         return;
       }
 
-      list.innerHTML = transactions.map(t => {
-        const cat = categories.find(c => c.id === t.category) || categories[0];
-        const catLabel = currentLang === 'en' ? cat.en : cat.kn;
-        const isInc = t.type === 'income';
-        return `
-          <div class="flex items-center justify-between p-3 rounded-xl bg-stone-50 border border-stone-200">
-            <div class="flex items-center gap-3">
-              <span class="text-2xl">${cat.icon}</span>
-              <div>
-                <p class="font-bold text-sm text-stone-800">${catLabel}</p>
-                <p class="text-xs text-stone-500">${t.date}</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="font-extrabold text-sm ${isInc ? 'text-emerald-700' : 'text-rose-600'}">
-                ${isInc ? '+' : '-'} ₹${t.amount.toLocaleString('en-IN')}
-              </span>
-              <button onclick="deleteTransaction(${t.id})" class="text-stone-400 hover:text-rose-600 text-sm font-bold" aria-label="Delete">✕</button>
-            </div>
+      listEl.innerHTML = filtered.map(t => `
+        <div class="tx-item">
+          <div>
+            <div style="font-weight:700; font-size:0.94rem;">${getCategoryLabel(t.category)}</div>
+            <div class="tx-meta">${t.date}${t.note ? ' • ' + t.note : ''}</div>
           </div>
-        `;
-      }).join('');
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="tx-amt ${t.type}">${t.type === 'income' ? '+' : '−'}${formatINR(t.amount)}</span>
+            <button class="btn btn-sm btn-danger" onclick="deleteTransaction(${t.id})" aria-label="Delete">✕</button>
+          </div>
+        </div>
+      `).join('');
     }
 
-    // ---------------------------------------------------------
-    // 4. MODULE 2: LOAN & INTEREST CALCULATOR
-    // ---------------------------------------------------------
+    function speakTrackerSummary() {
+      const list = getTransactions();
+      let inc = 0, exp = 0;
+      list.forEach(t => t.type === 'income' ? inc += t.amount : exp += t.amount);
+      const bal = inc - exp;
+      const text = currentLang === 'en'
+        ? `Your total income is ${inc} rupees, total expenses are ${exp} rupees, and your current balance is ${bal} rupees.`
+        : `ನಿಮ್ಮ ಒಟ್ಟು ಆದಾಯ ${inc} ರೂಪಾಯಿಗಳು, ಒಟ್ಟು ಖರ್ಚು ${exp} ರೂಪಾಯಿಗಳು, ಮತ್ತು ಪ್ರಸ್ತುತ ಉಳಿತಾಯ ${bal} ರೂಪಾಯಿಗಳು.`;
+      speakText(text);
+    }
+
+    /* -------------------- 5. CALCULATORS -------------------- */
+    function switchCalcTab(tab) {
+      document.getElementById('subTabLoan').classList.toggle('active', tab === 'loan');
+      document.getElementById('subTabRd').classList.toggle('active', tab === 'rd');
+      document.getElementById('calcLoanPanel').style.display = tab === 'loan' ? 'block' : 'none';
+      document.getElementById('calcRdPanel').style.display = tab === 'rd' ? 'block' : 'none';
+    }
+
     function calculateLoan() {
-      const P = parseFloat(document.getElementById('loanAmount').value) || 0;
-      const months = parseFloat(document.getElementById('loanMonths').value) || 0;
-      const bankAnnualRate = parseFloat(document.getElementById('bankRate').value) || 0;
-      const lenderMonthlyRate = parseFloat(document.getElementById('lenderRate').value) || 0;
+      const P = Math.max(0, parseFloat(document.getElementById('loanPrincipal').value) || 0);
+      const rawTenure = Math.max(1, parseFloat(document.getElementById('loanTenure').value) || 1);
+      const unit = document.getElementById('loanUnit').value;
+      const months = unit === 'years' ? rawTenure * 12 : rawTenure;
+      const years = months / 12;
 
-      // Simple Interest comparison for clear rural understanding
-      const bankInterest = Math.round(P * (bankAnnualRate / 100) * (months / 12));
-      const bankTotal = P + bankInterest;
+      const bankRateAnnual = Math.max(0, parseFloat(document.getElementById('bankRate').value) || 0);
+      const lenderRateMonthly = Math.max(0, parseFloat(document.getElementById('lenderRate').value) || 0);
 
-      const lenderInterest = Math.round(P * (lenderMonthlyRate / 100) * months);
-      const lenderTotal = P + lenderInterest;
+      // Simple Interest comparison
+      const bankInt = P * (bankRateAnnual / 100) * years;
+      const bankTotal = P + bankInt;
+      const bankMonthly = bankTotal / months;
+
+      const lenderInt = P * (lenderRateMonthly / 100) * months;
+      const lenderTotal = P + lenderInt;
+      const lenderMonthly = lenderTotal / months;
 
       const saved = Math.max(0, lenderTotal - bankTotal);
 
-      document.getElementById('bankInterestOut').textContent = `₹ ${bankInterest.toLocaleString('en-IN')}`;
-      document.getElementById('bankTotalOut').textContent = `₹ ${bankTotal.toLocaleString('en-IN')}`;
-      document.getElementById('lenderInterestOut').textContent = `₹ ${lenderInterest.toLocaleString('en-IN')}`;
-      document.getElementById('lenderTotalOut').textContent = `₹ ${lenderTotal.toLocaleString('en-IN')}`;
-      document.getElementById('savingsOut').textContent = `₹ ${saved.toLocaleString('en-IN')}`;
+      document.getElementById('bankIntOut').textContent = formatINR(bankInt);
+      document.getElementById('bankTotalOut').textContent = formatINR(bankTotal);
+      document.getElementById('bankMonthOut').textContent = formatINR(bankMonthly);
+
+      document.getElementById('lenderIntOut').textContent = formatINR(lenderInt);
+      document.getElementById('lenderTotalOut').textContent = formatINR(lenderTotal);
+      document.getElementById('lenderMonthOut').textContent = formatINR(lenderMonthly);
+      document.getElementById('lenderAnnualNote').textContent =
+        (currentLang === 'en' ? 'Equals ' : 'ವಾರ್ಷಿಕ ') + (lenderRateMonthly * 12).toFixed(1) + (currentLang === 'en' ? '% per year!' : '% ಬಡ್ಡಿ!');
+
+      document.getElementById('loanSavedOut').textContent = formatINR(saved);
+
+      const maxTotal = Math.max(bankTotal, lenderTotal, 1);
+      document.getElementById('bankBarLbl').textContent = formatINR(bankTotal);
+      document.getElementById('lenderBarLbl').textContent = formatINR(lenderTotal);
+      document.getElementById('bankBar').style.width = (bankTotal / maxTotal * 100) + '%';
+      document.getElementById('lenderBar').style.width = (lenderTotal / maxTotal * 100) + '%';
     }
 
-    // ---------------------------------------------------------
-    // 5. MODULE 3: GOVT. SCHEMES & VOICE READ-ALOUD
-    // ---------------------------------------------------------
-    const schemesData = [
-      {
-        id: 'pmkisan',
-        enTitle: 'PM-KISAN Samman Nidhi',
-        knTitle: 'ಪಿಎಂ-ಕಿಸಾನ್ ಸಮ್ಮಾನ್ ನಿಧಿ',
-        enDesc: 'Provides ₹6,000 per year in 3 equal installments directly to farmers’ bank accounts. Eligibility: Small and marginal landholding farmer families.',
-        knDesc: 'ರೈತರ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ನೇರವಾಗಿ ವರ್ಷಕ್ಕೆ ₹6,000 (3 ಕಂತುಗಳಲ್ಲಿ) ಜಮಾ ಮಾಡಲಾಗುತ್ತದೆ. ಅರ್ಹತೆ: ಸಣ್ಣ ಮತ್ತು ಅತಿ ಸಣ್ಣ ರೈತ ಕುಟುಂಬಗಳು.'
-      },
-      {
-        id: 'pmjdy',
-        enTitle: 'Pradhan Mantri Jan Dhan Yojana (PMJDY)',
-        knTitle: 'ಪ್ರಧಾನ ಮಂತ್ರಿ ಜನ್ ಧನ್ ಯೋಜನೆ',
-        enDesc: 'Zero-balance bank account with RuPay debit card, ₹2 lakh accident insurance, and direct government subsidy transfers.',
-        knDesc: 'ಶೂನ್ಯ ಬ್ಯಾಲೆನ್ಸ್ ಬ್ಯಾಂಕ್ ಖಾತೆ, ರುಪೇ ಡೆಬಿಟ್ ಕಾರ್ಡ್, ₹2 ಲಕ್ಷ ಅಪಘಾತ ವಿಮೆ ಮತ್ತು ಸರ್ಕಾರಿ ಸಬ್ಸಿಡಿ ನೇರ ವರ್ಗಾವಣೆ.'
-      },
-      {
-        id: 'pmfby',
-        enTitle: 'Pradhan Mantri Fasal Bima Yojana (PMFBY)',
-        knTitle: 'ಪ್ರಧಾನ ಮಂತ್ರಿ ಫಸಲ್ ಬೀಮಾ ಯೋಜನೆ',
-        enDesc: 'Crop insurance against natural calamities, pests, and diseases at very low farmer premium (2% for Kharif, 1.5% for Rabi).',
-        knDesc: 'ಪ್ರಕೃತಿ ವಿಕೋಪ, ಕೀಟ ಮತ್ತು ರೋಗಗಳಿಂದ ಬೆಳೆ ನಷ್ಟಕ್ಕೆ ಕಡಿಮೆ ಪ್ರೀಮಿಯಂನಲ್ಲಿ (ಖರೀಫ್ 2%, ರಬಿ 1.5%) ಬೆಳೆ ವಿಮೆ.'
-      }
-    ];
+    function speakLoanComparison() {
+      const saved = document.getElementById('loanSavedOut').textContent.replace(/[₹,]/g, '');
+      const text = currentLang === 'en'
+        ? `By choosing a bank loan instead of a local moneylender, you save exactly ${saved} rupees.`
+        : `ಸ್ಥಳೀಯ ಲೇವಾದೇವಿದಾರರ ಬದಲು ಬ್ಯಾಂಕ್ ಸಾಲ ಆಯ್ಕೆ ಮಾಡುವುದರಿಂದ ನಿಮಗೆ ${saved} ರೂಪಾಯಿಗಳು ಉಳಿಯುತ್ತದೆ.`;
+      speakText(text);
+    }
+
+    function calculateRD() {
+      const m = Math.max(0, parseFloat(document.getElementById('rdMonthly').value) || 0);
+      const yrs = Math.max(1, parseFloat(document.getElementById('rdYears').value) || 1);
+      const r = Math.max(0, parseFloat(document.getElementById('rdRate').value) || 0) / 100;
+      const n = yrs * 12;
+
+      // Monthly compounding RD formula approximation
+      const i = r / 12;
+      const maturity = i > 0 ? m * ((Math.pow(1 + i, n) - 1) / i) * (1 + i) : m * n;
+      const deposited = m * n;
+      const interest = maturity - deposited;
+
+      document.getElementById('rdDepOut').textContent = formatINR(deposited);
+      document.getElementById('rdIntOut').textContent = formatINR(interest);
+      document.getElementById('rdMatOut').textContent = formatINR(maturity);
+    }
+
+    function speakRdSummary() {
+      const mat = document.getElementById('rdMatOut').textContent.replace(/[₹,]/g, '');
+      const yrs = document.getElementById('rdYears').value;
+      const text = currentLang === 'en'
+        ? `After ${yrs} years, your recurring deposit maturity value will be approximately ${mat} rupees.`
+        : `${yrs} ವರ್ಷಗಳ ನಂತರ ನಿಮ್ಮ ಆರ್ ಡಿ ಉಳಿತಾಯ ಮೊತ್ತ ಅಂದಾಜು ${mat} ರೂಪಾಯಿಗಳಾಗುತ್ತದೆ.`;
+      speakText(text);
+    }
+
+    /* -------------------- 6. SCHEMES HUB -------------------- */
+    function setSchemeFilter(f) {
+      schemeFilter = f;
+      document.querySelectorAll('[data-scfilter]').forEach(c => {
+        c.classList.toggle('active', c.dataset.scfilter === f);
+      });
+      renderSchemes();
+    }
 
     function renderSchemes() {
-      const container = document.getElementById('schemesContainer');
-      container.innerHTML = schemesData.map(s => {
-        const title = currentLang === 'en' ? s.enTitle : s.knTitle;
-        const desc = currentLang === 'en' ? s.enDesc : s.knDesc;
-        return `
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 space-y-3">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-lg font-bold text-emerald-950">${title}</h3>
-              <button
-                onclick="speakText('${s.id}')"
-                class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs flex items-center gap-1.5 shadow shrink-0 transition active:scale-95"
-              >
-                <span>🔊</span> <span>${i18n[currentLang].listenBtn}</span>
-              </button>
-            </div>
-            <p class="text-sm text-stone-700 leading-relaxed">${desc}</p>
-          </div>
-        `;
-      }).join('');
-    }
+      const query = document.getElementById('schemeSearch').value.toLowerCase();
+      const filtered = SCHEMES.filter(s => {
+        const matchCat = schemeFilter === 'all' || s.cats.includes(schemeFilter);
+        const hay = (s.title.en + ' ' + s.title.kn + ' ' + s.benefits.en + ' ' + s.benefits.kn).toLowerCase();
+        return matchCat && hay.includes(query);
+      });
 
-    function speakText(schemeId) {
-      const scheme = schemesData.find(s => s.id === schemeId);
-      if (!scheme) return;
-      const text = currentLang === 'en'
-        ? `${scheme.enTitle}. ${scheme.enDesc}`
-        : `${scheme.knTitle}. ${scheme.knDesc}`;
-      triggerSpeech(text);
-    }
-
-    function triggerSpeech(text) {
-      if (!('speechSynthesis' in window)) {
-        showToast('Voice read-aloud not supported in this browser.');
+      const el = document.getElementById('schemesList');
+      if (!filtered.length) {
+        el.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">${currentLang === 'en' ? 'No schemes match your search.' : 'ಯಾವುದೇ ಯೋಜನೆ ಕಂಡುಬಂದಿಲ್ಲ.'}</div>`;
         return;
       }
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = currentLang === 'en' ? 'en-IN' : 'kn-IN';
-      utterance.rate = 0.95;
-      window.speechSynthesis.speak(utterance);
+
+      el.innerHTML = filtered.map(s => `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="scheme-tag">${s.tag[currentLang]}</span>
+              <h3 style="font-size:1.08rem; font-weight:800; color:var(--primary);">${s.title[currentLang]}</h3>
+            </div>
+            <button class="btn-listen" onclick="speakScheme('${s.id}')">
+              <span>🔊</span> <span>${I18N[currentLang].listen}</span>
+            </button>
+          </div>
+          <p class="scheme-detail"><strong>${currentLang === 'en' ? 'Benefits:' : 'ಪ್ರಯೋಜನಗಳು:'}</strong> ${s.benefits[currentLang]}</p>
+          <p class="scheme-detail"><strong>${currentLang === 'en' ? 'Eligibility:' : 'ಅರ್ಹತೆ:'}</strong> ${s.eligibility[currentLang]}</p>
+          <p class="scheme-detail"><strong>${currentLang === 'en' ? 'Documents Needed:' : 'ಬೇಕಾದ ದಾಖಲೆಗಳು:'}</strong> ${s.docs[currentLang]}</p>
+          <p class="scheme-detail" style="color:var(--text-muted); font-size:0.8rem;"><strong>${currentLang === 'en' ? 'Official Source:' : 'ಅಧಿಕೃತ ಕೇಂದ್ರ:'}</strong> ${s.portal}</p>
+        </div>
+      `).join('');
     }
 
-    // ---------------------------------------------------------
-    // 6. MODULE 4: UPI & SCAM SAFETY
-    // ---------------------------------------------------------
-    const safetyData = {
-      dos: {
-        en: [
-          'Always verify the receiver name before entering your UPI PIN.',
-          'Remember: You ONLY need a UPI PIN to SEND money, never to RECEIVE money.',
-          'Use official bank apps or trusted apps like BHIM, PhonePe, or Google Pay.',
-          'Check your bank SMS alerts regularly.'
-        ],
-        kn: [
-          'UPI ಪಿನ್ ಹಾಕುವ ಮೊದಲು ಹಣ ಪಡೆಯುವವರ ಹೆಸರನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.',
-          'ಹಣ ಕಳುಹಿಸಲು ಮಾತ್ರ UPI ಪಿನ್ ಬೇಕು, ಹಣ ಪಡೆಯಲು ಪಿನ್ ಬೇಕಿಲ್ಲ.',
-          'ಅಧಿಕೃತ ಬ್ಯಾಂಕ್ ಆ್ಯಪ್ ಅಥವಾ ಭೀಮ್, ಫೋನ್‌ಪೇ, ಗೂಗಲ್ ಪೇ ಬಳಸಿ.',
-          'ಬ್ಯಾಂಕ್ SMS ಸಂದೇಶಗಳನ್ನು ನಿಯಮಿತವಾಗಿ ಪರಿಶೀಲಿಸಿ.'
-        ]
-      },
-      donts: {
-        en: [
-          'NEVER share your OTP, UPI PIN, or ATM PIN with anyone—even if they claim to be from a bank.',
-          'NEVER click unknown SMS/WhatsApp links promising lottery or free gifts.',
-          'NEVER download unknown loan apps that ask for contact/gallery permissions.',
-          'NEVER scan a QR code to receive money.'
-        ],
-        kn: [
-          'ನಿಮ್ಮ OTP, UPI ಪಿನ್ ಅಥವಾ ATM ಪಿನ್ ಅನ್ನು ಯಾರಿಗೂ ಹೇಳಬೇಡಿ.',
-          'ಲಾಟರಿ ಅಥವಾ ಉಚಿತ ಬಹುಮಾನದ ನಕಲಿ SMS/WhatsApp ಲಿಂಕ್ ಒತ್ತಬೇಡಿ.',
-          'ಅಪರಿಚಿತ ಸಾಲದ ಆ್ಯಪ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಡಿ.',
-          'ಹಣ ಪಡೆಯಲು QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಬೇಡಿ.'
-        ]
+    function speakScheme(id) {
+      const s = SCHEMES.find(x => x.id === id);
+      if (!s) return;
+      const text = `${s.title[currentLang]}. ${s.benefits[currentLang]}. ${s.eligibility[currentLang]}`;
+      speakText(text);
+    }
+
+    /* -------------------- 7. SAFETY RULES & QUIZ -------------------- */
+    function renderSafetyRules() {
+      document.getElementById('safetyRulesList').innerHTML = SAFETY_RULES.map((r, idx) => `
+        <div class="stat-card" style="border-color:#fca5a5; background:#fef2f2;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <strong style="color:#991b1b; font-size:0.95rem;">⚠️ ${currentLang === 'en' ? r.enTitle : r.knTitle}</strong>
+            <button class="btn-listen" onclick="speakSafetyRule(${idx})">🔊</button>
+          </div>
+          <p style="font-size:0.86rem; margin-top:6px; color:#450a0a;">${currentLang === 'en' ? r.enDesc : r.knDesc}</p>
+        </div>
+      `).join('');
+    }
+
+    function speakSafetyRule(idx) {
+      const r = SAFETY_RULES[idx];
+      speakText(currentLang === 'en' ? `${r.enTitle}. ${r.enDesc}` : `${r.knTitle}. ${r.knDesc}`);
+    }
+
+    function renderQuiz() {
+      document.getElementById('quizScoreBadge').textContent = `${quizScore} / ${QUIZ_DATA.length}`;
+      const container = document.getElementById('quizContainer');
+
+      if (quizIndex >= QUIZ_DATA.length) {
+        container.innerHTML = `
+          <div class="cert-box">
+            <div style="font-size:2.2rem; margin-bottom:6px;">🏆</div>
+            <h3 style="font-size:1.25rem; font-weight:900; color:var(--primary);">
+              ${currentLang === 'en' ? 'Financial Literacy Champion!' : 'ಆರ್ಥಿಕ ಸಾಕ್ಷರತಾ ವಿಜೇತರು!'}
+            </h3>
+            <p style="font-size:0.94rem; margin:8px 0 14px;">
+              ${currentLang === 'en'
+                ? `You scored ${quizScore} out of ${QUIZ_DATA.length} on the GraminArtha Safety Quiz.`
+                : `ನೀವು ಗ್ರಾಮೀಣಾರ್ಥ ಸುರಕ್ಷತಾ ರಸಪ್ರಶ್ನೆಯಲ್ಲಿ ${QUIZ_DATA.length} ರಲ್ಲಿ ${quizScore} ಅಂಕಗಳನ್ನು ಗಳಿಸಿದ್ದೀರಿ.`}
+            </p>
+            <button class="btn btn-primary" onclick="restartQuiz()">
+              ${currentLang === 'en' ? 'Retake Quiz' : 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ'}
+            </button>
+          </div>
+        `;
+        return;
       }
-    };
 
-    function renderSafetyLists() {
-      const dosList = document.getElementById('dosList');
-      const dontsList = document.getElementById('dontsList');
-
-      dosList.innerHTML = safetyData.dos[currentLang]
-        .map(item => `<li class="flex items-start gap-2"><span class="font-bold text-emerald-700">•</span><span>${item}</span></li>`)
-        .join('');
-
-      dontsList.innerHTML = safetyData.donts[currentLang]
-        .map(item => `<li class="flex items-start gap-2"><span class="font-bold text-rose-700">•</span><span>${item}</span></li>`)
-        .join('');
+      const item = QUIZ_DATA[quizIndex];
+      container.innerHTML = `
+        <div style="font-size:0.8rem; font-weight:800; color:var(--text-muted); margin-bottom:6px;">
+          ${currentLang === 'en' ? `Question ${quizIndex + 1} of ${QUIZ_DATA.length}` : `ಪ್ರಶ್ನೆ ${quizIndex + 1} / ${QUIZ_DATA.length}`}
+        </div>
+        <div style="font-size:1rem; font-weight:700; margin-bottom:8px;">${item.q[currentLang]}</div>
+        ${item.opts.map((opt, idx) => `
+          <button class="quiz-option" id="qopt-${idx}" onclick="answerQuiz(${idx})">${opt[currentLang]}</button>
+        `).join('')}
+        <div id="quizFeedback"></div>
+      `;
     }
 
-    function speakSafetyTips() {
-      const dos = safetyData.dos[currentLang].join('. ');
-      const donts = safetyData.donts[currentLang].join('. ');
-      triggerSpeech(`${i18n[currentLang].dosTitle}. ${dos}. ${i18n[currentLang].dontsTitle}. ${donts}`);
+    function answerQuiz(selected) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const item = QUIZ_DATA[quizIndex];
+      const isRight = selected === item.ans;
+      if (isRight) quizScore++;
+
+      document.getElementById('quizScoreBadge').textContent = `${quizScore} / ${QUIZ_DATA.length}`;
+      item.opts.forEach((_, idx) => {
+        const btn = document.getElementById('qopt-' + idx);
+        btn.disabled = true;
+        if (idx === item.ans) btn.classList.add('correct');
+        else if (idx === selected) btn.classList.add('wrong');
+      });
+
+      document.getElementById('quizFeedback').innerHTML = `
+        <div class="quiz-explain">${isRight ? '✅ ' : 'ℹ️ '}${item.exp[currentLang]}</div>
+        <div style="margin-top:12px; text-align:right;">
+          <button class="btn btn-primary" onclick="nextQuestion()">
+            ${currentLang === 'en' ? (quizIndex === QUIZ_DATA.length - 1 ? 'See Result' : 'Next Question →') : (quizIndex === QUIZ_DATA.length - 1 ? 'ಫಲಿತಾಂಶ ನೋಡಿ' : 'ಮುಂದಿನ ಪ್ರಶ್ನೆ →')}
+          </button>
+        </div>
+      `;
     }
 
-    // ---------------------------------------------------------
-    // 7. TEAM MODAL CONTROLS
-    // ---------------------------------------------------------
-    function openTeamModal() {
-      document.getElementById('teamModal').classList.remove('hidden');
-    }
-    function closeTeamModal() {
-      document.getElementById('teamModal').classList.add('hidden');
+    function nextQuestion() {
+      quizIndex++;
+      quizAnswered = false;
+      renderQuiz();
     }
 
-    // ---------------------------------------------------------
-    // 8. INITIALIZE APP
-    // ---------------------------------------------------------
-    window.addEventListener('DOMContentLoaded', () => {
-      applyTranslations();
-      renderCategories();
-      renderTransactions();
+    function restartQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      renderQuiz();
+    }
+
+    /* -------------------- 8. INITIALIZE APP -------------------- */
+    function renderAll() {
+      renderTracker();
       calculateLoan();
+      calculateRD();
       renderSchemes();
-      renderSafetyLists();
+      renderSafetyRules();
+      renderQuiz();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('txDate').value = new Date().toISOString().split('T')[0];
+      seedSampleDataIfEmpty();
+      applyTranslations();
+      populateCategories();
+      renderAll();
     });
   </script>
 </body>
